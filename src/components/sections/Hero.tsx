@@ -10,6 +10,11 @@ import { isValidImageUrl } from "@/lib/image";
 import { AnimatedCounter } from "@/components/common/AnimatedCounter";
 
 const EASE_CUBIC = [0.16, 1, 0.3, 1] as const;
+const SHOWCASE_ENTRANCE_TRANSITION = {
+  duration: 0.75,
+  delay: 0.2,
+  ease: EASE_CUBIC,
+} as const;
 
 interface HeroProps {
   onOpenConsultation?: () => void;
@@ -181,68 +186,45 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             </motion.div>
           </motion.div>
 
-          {/* Hero Focal Showcase Card (5 Cols) with Gentle Architectural Floating & Ken Burns Zoom */}
+          {/* Hero Focal Showcase Card (5 Cols) with GPU-Composited Floating & Ken Burns Zoom */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 relative"
+            transition={SHOWCASE_ENTRANCE_TRANSITION}
+            className="lg:col-span-5 relative transform-gpu"
           >
-            {/* Subtle, ultra-calm floating card */}
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? { y: 0 }
-                  : {
-                      y: [0, -8, 0],
-                      boxShadow: [
-                        "0 20px 45px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)",
-                        "0 32px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.16)",
-                        "0 20px 45px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)",
-                      ],
-                    }
-              }
-              transition={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      duration: 6.5,
-                      ease: "easeInOut",
-                      repeat: Infinity,
-                      repeatType: "mirror",
-                    }
-              }
-              className="relative rounded-xl overflow-hidden bg-primary-container group border border-white/10 will-change-transform"
+            {/* GPU-composited ambient shadow/glow (avoids main-thread box-shadow repaints) */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute -inset-3 -z-10 rounded-2xl bg-black/55 blur-2xl ${
+                shouldReduceMotion ? "opacity-50" : "animate-hero-glow"
+              }`}
+            />
+
+            {/* Smooth compositor-only floating card */}
+            <div
+              className={`relative isolate rounded-xl overflow-hidden bg-primary-container group border border-white/10 shadow-[0_24px_55px_-12px_rgba(0,0,0,0.6)] transform-gpu ${
+                shouldReduceMotion ? "" : "animate-hero-float"
+              }`}
             >
               {/* Ken Burns Zoom Container */}
-              <div className="relative w-full h-[340px] sm:h-[390px] overflow-hidden">
-                <motion.div
-                  className="relative w-full h-full"
-                  animate={
-                    shouldReduceMotion
-                      ? { scale: 1 }
-                      : { scale: [1, 1.05] }
-                  }
-                  transition={
-                    shouldReduceMotion
-                      ? undefined
-                      : {
-                          duration: 15,
-                          ease: "easeInOut",
-                          repeat: Infinity,
-                          repeatType: "reverse",
-                        }
-                  }
-                >
-                  <Image
-                    src={heroShowcaseImage}
-                    alt={heroShowcaseTitle}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                    priority
-                  />
-                </motion.div>
+              <div className="relative w-full h-[340px] sm:h-[390px] overflow-hidden transform-gpu">
+                <div className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.025] transform-gpu">
+                  <div
+                    className={`relative w-full h-full ${
+                      shouldReduceMotion ? "" : "animate-hero-ken-burns"
+                    }`}
+                  >
+                    <Image
+                      src={heroShowcaseImage}
+                      alt={heroShowcaseTitle}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                      priority
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-90 pointer-events-none" />
@@ -267,7 +249,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

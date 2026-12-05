@@ -112,6 +112,35 @@ body {
   }
 }
 
+@keyframes hero-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes hero-ken-burns {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(1.01, 1.01, 1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.07, 1.07, 1);
+  }
+}
+
+@keyframes hero-glow-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate3d(0, -4px, 0) scale3d(1.02, 1.02, 1);
+  }
+}
+
 .animate-pulse-subtle {
   animation: pulse-subtle 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -124,10 +153,31 @@ body {
   animation: glow-emerald 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+.animate-hero-float {
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: hero-float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.95s infinite;
+}
+
+.animate-hero-ken-burns {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-origin: center center;
+  animation: hero-ken-burns 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-hero-glow {
+  will-change: transform, opacity;
+  animation: hero-glow-breathe 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.95s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse-subtle,
   .animate-glow-pulse,
-  .animate-glow-emerald {
+  .animate-glow-emerald,
+  .animate-hero-float,
+  .animate-hero-ken-burns,
+  .animate-hero-glow {
     animation: none !important;
   }
 }
