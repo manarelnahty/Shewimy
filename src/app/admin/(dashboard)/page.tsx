@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
             متابعة الكتالوج والمعاينات
           </h1>
           <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
-            إحصائيات فورية ومزامنة سحابية مع قاعدة بيانات Firestore
+            نظرة عامة فورية على المنتجات وطلبات المعاينة والفروع
           </p>
         </div>
 

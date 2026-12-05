@@ -1,9 +1,8 @@
-import {
+﻿import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
-  onAuthStateChanged,
   updateEmail,
   updatePassword,
   reauthenticateWithCredential,
@@ -32,15 +31,15 @@ export function getFirebaseAuth(): Auth | null {
 
 /**
  * Sign in admin user using Email and Password.
- * Supports:
- * 1. Disk persistence / schema sync check via `/api/admin/account`
- * 2. Firebase Authentication
- * 3. Default dev session fallback
+ *
+ * The server (`POST /api/admin/account`) is the ONLY authority: on success it sets a signed,
+ * httpOnly session cookie. Nothing auth-related is stored in localStorage anymore, because
+ * anything in localStorage can be read/forged by any script running in the page.
  */
 export async function signInAdmin(
   email: string,
   pass: string
-): Promise<{ success: boolean; user?: any; error?: string }> {
+): Promise<{ success: boolean; user?: AdminClientUser; error?: string }> {
   const cleanEmail = email.trim().toLowerCase();
   const cleanPass = pass.trim();
 
@@ -48,89 +47,86 @@ export async function signInAdmin(
     return { success: false, error: "برجاء إدخال البريد الإلكتروني وكلمة المرور" };
   }
 
-  // 1. Verify against current stored admin account (persisted to src/data/adminAccount.json)
-  if (typeof window !== "undefined") {
-    try {
-      const res = await fetch("/api/admin/account", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
-      });
-      const data = await res.json();
-      if (data.success && data.user) {
-        localStorage.setItem("shewimy_admin_session", JSON.stringify(data.user));
-        // Also sign into Firebase Auth in background if available
-        const auth = getFirebaseAuth();
-        if (auth && isFirebaseConfigured()) {
-          signInWithEmailAndPassword(auth, cleanEmail, cleanPass).catch(() => {});
-        }
-        return { success: true, user: data.user };
-      } else if (data.error && !data.notFound) {
-        // Wrong password for the registered admin email
-        return { success: false, error: data.error };
-      }
-    } catch (apiErr) {
-      console.warn("Could not check /api/admin/account:", apiErr);
-    }
-  }
+  try {
+    const res = await fetch("/api/admin/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
+    });
+    const data: unknown = await res.json();
+    const parsed = (typeof data === "object" && data !== null ? data : {}) as {
+      success?: unknown;
+      user?: unknown;
+      error?: unknown;
+    };
 
-  // 2. Direct Firebase Auth attempt
-  const auth = getFirebaseAuth();
-  if (auth && isFirebaseConfigured()) {
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, cleanEmail, cleanPass);
-      const userObj = {
-        uid: userCredential.user.uid,
-        email: userCredential.user.email,
-        displayName: userCredential.user.displayName || "مدير النظام (الشويمي)",
-      };
-      if (typeof window !== "undefined") {
-        localStorage.setItem("shewimy_admin_session", JSON.stringify(userObj));
+    if (res.ok && parsed.success === true && isAdminClientUser(parsed.user)) {
+      // Optional: also sign into Firebase Auth (for Firestore rules) when configured.
+      const auth = getFirebaseAuth();
+      if (auth && isFirebaseConfigured()) {
+        signInWithEmailAndPassword(auth, cleanEmail, cleanPass).catch(() => {});
       }
-      return { success: true, user: userCredential.user };
-    } catch (error: any) {
-      let message = "فشل تسجيل الدخول. يرجى التحقق من صحة البيانات.";
-      if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password") {
-        message = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-      } else if (error.code === "auth/user-not-found") {
-        message = "لا يوجد حساب مسجل بهذا البريد الإلكتروني.";
-      } else if (error.code === "auth/operation-not-allowed") {
-        message = "طريقة الدخول بالبريد الإلكتروني غير مفعلة بعد في كونسول فايربيس.";
-      } else if (error.code === "auth/too-many-requests") {
-        message = "تم حظر المحاولات مؤقتاً لكثرة المحاولات الخاطئة. يرجى المحاولة لاحقاً.";
-      }
-      return { success: false, error: message };
+      return { success: true, user: parsed.user };
     }
-  }
 
-  return { success: false, error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" };
+    return {
+      success: false,
+      error: typeof parsed.error === "string" ? parsed.error : "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    };
+  } catch {
+    return { success: false, error: "تعذر الاتصال بالخادم، يرجى المحاولة مرة أخرى" };
+  }
+}
+
+export interface AdminClientUser {
+  readonly uid: string;
+  readonly email: string;
+  readonly displayName: string;
+  readonly role?: string;
+}
+
+function isAdminClientUser(value: unknown): value is AdminClientUser {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return typeof candidate.uid === "string" && typeof candidate.email === "string" && typeof candidate.displayName === "string";
 }
 
 /**
- * Change Admin Email and synchronize with Firebase Auth, Firestore, and Schema.
+ * Asks the server who is logged in (reads the httpOnly cookie server-side).
+ * Fails closed: any error => not authenticated.
+ */
+export async function fetchAdminSession(): Promise<AdminClientUser | null> {
+  try {
+    const res = await fetch("/api/admin/session", { credentials: "same-origin", cache: "no-store" });
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    const user = typeof data === "object" && data !== null ? (data as { user?: unknown }).user : undefined;
+    return isAdminClientUser(user) ? user : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Change Admin Email (protected by the active server session).
  */
 export async function changeAdminEmail(
-  newEmail: string,
-  currentPassword: string
+  newEmail: string
 ): Promise<{ success: boolean; message?: string; error?: string }> {
   const cleanEmail = newEmail.trim().toLowerCase();
-  const cleanPass = currentPassword.trim();
 
   if (!cleanEmail || !cleanEmail.includes("@") || !cleanEmail.includes(".")) {
     return { success: false, error: "يرجى إدخال بريد إلكتروني صالح" };
   }
-  if (!cleanPass) {
-    return { success: false, error: "يرجى إدخال كلمة المرور الحالية للتأكيد" };
-  }
 
-  // 1. Update via server API (persists to src/data/adminAccount.json and siteSettings.json)
   try {
     const res = await fetch("/api/admin/account", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
       body: JSON.stringify({
         action: "update_email",
-        currentPassword: cleanPass,
         newEmail: cleanEmail,
       }),
     });
@@ -142,19 +138,15 @@ export async function changeAdminEmail(
     return { success: false, error: err?.message || "فشل الاتصال بالخادم" };
   }
 
-  // 2. Synchronize with Firebase Auth if logged in
   const auth = getFirebaseAuth();
   if (auth && auth.currentUser && isFirebaseConfigured()) {
     try {
-      const cred = EmailAuthProvider.credential(auth.currentUser.email || cleanEmail, cleanPass);
-      await reauthenticateWithCredential(auth.currentUser, cred);
       await updateEmail(auth.currentUser, cleanEmail);
     } catch (fbErr: any) {
       console.warn("Firebase Auth updateEmail warning:", fbErr?.message);
     }
   }
 
-  // 3. Synchronize with Firestore `admins` collection & site settings
   await syncAdminAccountToFirestore({
     uid: auth?.currentUser?.uid || "admin-master",
     email: cleanEmail,
@@ -162,49 +154,41 @@ export async function changeAdminEmail(
     role: "super_admin",
   });
 
-  // 4. Update local session & notify app components
   if (typeof window !== "undefined") {
     const session = {
       uid: auth?.currentUser?.uid || "admin-master",
       email: cleanEmail,
       displayName: "مدير النظام (الشويمي)",
     };
-    localStorage.setItem("shewimy_admin_session", JSON.stringify(session));
     window.dispatchEvent(new CustomEvent("shewimy_admin_updated", { detail: session }));
     window.dispatchEvent(new CustomEvent("shewimy_settings_updated", { detail: { adminEmail: cleanEmail } }));
   }
 
   return {
     success: true,
-    message: "تم تحديث البريد الإلكتروني بنجاح وانعكس في السكيما وفايربيس",
+    message: "تم تحديث البريد الإلكتروني بنجاح",
   };
 }
 
 /**
- * Change Admin Password and synchronize with Firebase Auth, Firestore, and Schema.
+ * Change Admin Password (protected by the active server session).
  */
 export async function changeAdminPassword(
-  currentPassword: string,
   newPassword: string
 ): Promise<{ success: boolean; message?: string; error?: string }> {
-  const cleanCurrent = currentPassword.trim();
   const cleanNew = newPassword.trim();
 
-  if (!cleanCurrent) {
-    return { success: false, error: "يرجى إدخال كلمة المرور الحالية للتأكيد" };
-  }
-  if (!cleanNew || cleanNew.length < 6) {
-    return { success: false, error: "كلمة المرور الجديدة يجب أن لا تقل عن 6 أحرف أو أرقام" };
+  if (!cleanNew || cleanNew.length < 10) {
+    return { success: false, error: "كلمة المرور الجديدة يجب ألا تقل عن 10 أحرف" };
   }
 
-  // 1. Update via server API (persists to src/data/adminAccount.json)
   try {
     const res = await fetch("/api/admin/account", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
       body: JSON.stringify({
         action: "update_password",
-        currentPassword: cleanCurrent,
         newPassword: cleanNew,
       }),
     });
@@ -216,19 +200,15 @@ export async function changeAdminPassword(
     return { success: false, error: err?.message || "فشل الاتصال بالخادم" };
   }
 
-  // 2. Synchronize with Firebase Auth if logged in
   const auth = getFirebaseAuth();
   if (auth && auth.currentUser && isFirebaseConfigured()) {
     try {
-      const cred = EmailAuthProvider.credential(auth.currentUser.email || "", cleanCurrent);
-      await reauthenticateWithCredential(auth.currentUser, cred);
       await updatePassword(auth.currentUser, cleanNew);
     } catch (fbErr: any) {
       console.warn("Firebase Auth updatePassword warning:", fbErr?.message);
     }
   }
 
-  // 3. Update Firestore audit timestamp
   await syncAdminAccountToFirestore({
     uid: auth?.currentUser?.uid || "admin-master",
     email: auth?.currentUser?.email || "admin@shewimy.com",
@@ -237,7 +217,7 @@ export async function changeAdminPassword(
 
   return {
     success: true,
-    message: "تم تحديث كلمة المرور بنجاح وحفظها في السكيما وفايربيس",
+    message: "تم تحديث كلمة المرور بنجاح",
   };
 }
 
@@ -270,9 +250,14 @@ export async function registerAdmin(
 }
 
 /**
- * Sign out current admin user.
+ * Sign out current admin user: destroys the server session cookie, then Firebase Auth.
  */
 export async function signOutAdmin(): Promise<void> {
+  try {
+    await fetch("/api/admin/session", { method: "DELETE", credentials: "same-origin" });
+  } catch (e) {
+    console.error("Server logout error:", e);
+  }
   const auth = getFirebaseAuth();
   if (auth) {
     try {
@@ -282,48 +267,8 @@ export async function signOutAdmin(): Promise<void> {
     }
   }
   if (typeof window !== "undefined") {
+    // Clean up the legacy (insecure) client-side flag from older versions.
     localStorage.removeItem("shewimy_admin_session");
     window.dispatchEvent(new CustomEvent("shewimy_admin_updated", { detail: null }));
   }
-}
-
-/**
- * Subscribe to auth state changes.
- */
-export function subscribeToAuth(callback: (user: any) => void): () => void {
-  // Check local session first
-  if (typeof window !== "undefined") {
-    const saved = localStorage.getItem("shewimy_admin_session");
-    if (saved) {
-      try {
-        callback(JSON.parse(saved));
-      } catch {
-        // ignore
-      }
-    }
-  }
-
-  const auth = getFirebaseAuth();
-  if (!auth) {
-    return () => {};
-  }
-
-  return onAuthStateChanged(auth, (user) => {
-    if (user) {
-      callback(user);
-    } else {
-      if (typeof window !== "undefined") {
-        const saved = localStorage.getItem("shewimy_admin_session");
-        if (saved) {
-          try {
-            callback(JSON.parse(saved));
-            return;
-          } catch {
-            // ignore
-          }
-        }
-      }
-      callback(null);
-    }
-  });
 }

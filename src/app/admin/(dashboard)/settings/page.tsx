@@ -36,7 +36,7 @@ import {
   Tag,
   Box,
 } from "lucide-react";
-import { useSiteSettings, useAdminAuth, useMaterials } from "@/lib/firebase";
+import { useSiteSettings, useMaterials } from "@/lib/firebase";
 import { updateSiteSettings } from "@/lib/firebase/firestore";
 import { uploadImageFile, ensureStoredUrl } from "@/lib/firebase/storage";
 import { isValidImageUrl } from "@/lib/image";
@@ -49,29 +49,15 @@ type ActiveTab =
   | "process"
   | "cta"
   | "brand"
-  | "materials"
-  | "account";
+  | "materials";
 
 export default function AdminSettingsPage() {
   const { settings, loading, refetch } = useSiteSettings();
-  const { user, logout, changeEmail, changePassword } = useAdminAuth();
   const [formData, setFormData] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [activeTab, setActiveTab] = useState<ActiveTab>("hero");
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
-
-  // Super Admin Account Management State
-  const [newEmail, setNewEmail] = useState("");
-  const [currentPasswordForEmail, setCurrentPasswordForEmail] = useState("");
-  const [emailUpdating, setEmailUpdating] = useState(false);
-
-  const [currentPasswordForPass, setCurrentPasswordForPass] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [passwordUpdating, setPasswordUpdating] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
 
   // Dynamic Materials Management State & Hook
   const {
@@ -229,87 +215,6 @@ export default function AdminSettingsPage() {
     if (updated[index]) {
       updated[index] = { ...updated[index], [field]: value };
       setFormData({ ...formData, processSteps: updated });
-    }
-  };
-
-  const handleLogout = async () => {
-    try {
-      setLoggingOut(true);
-      await logout();
-      window.location.href = "/admin/login";
-    } catch (err: any) {
-      setMessage({ type: "error", text: err?.message || "فشل تسجيل الخروج" });
-      setLoggingOut(false);
-    }
-  };
-
-  const handleUpdateEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newEmail || !newEmail.includes("@")) {
-      setMessage({ type: "error", text: "يرجى كتابة بريد إلكتروني صالح" });
-      return;
-    }
-    if (!currentPasswordForEmail) {
-      setMessage({ type: "error", text: "يرجى إدخال كلمة المرور الحالية لتأكيد الهوية" });
-      return;
-    }
-
-    try {
-      setEmailUpdating(true);
-      setMessage(null);
-      const res = await changeEmail(newEmail, currentPasswordForEmail);
-      if (res.success) {
-        setMessage({
-          type: "success",
-          text: res.message || "تم تحديث البريد الإلكتروني للمسؤول وانعكس في السكيما وفايربيس بنجاح!",
-        });
-        setNewEmail("");
-        setCurrentPasswordForEmail("");
-        refetch();
-      } else {
-        setMessage({ type: "error", text: res.error || "فشل تحديث البريد الإلكتروني" });
-      }
-    } catch (err: any) {
-      setMessage({ type: "error", text: err?.message || "حدث خطأ أثناء تحديث البريد" });
-    } finally {
-      setEmailUpdating(false);
-    }
-  };
-
-  const handleUpdatePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!currentPasswordForPass) {
-      setMessage({ type: "error", text: "يرجى إدخال كلمة المرور الحالية" });
-      return;
-    }
-    if (!newPassword || newPassword.length < 6) {
-      setMessage({ type: "error", text: "كلمة المرور الجديدة يجب أن لا تقل عن 6 أحرف" });
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setMessage({ type: "error", text: "كلمة المرور الجديدة غير متطابقة مع خانة التأكيد" });
-      return;
-    }
-
-    try {
-      setPasswordUpdating(true);
-      setMessage(null);
-      const res = await changePassword(currentPasswordForPass, newPassword);
-      if (res.success) {
-        setMessage({
-          type: "success",
-          text: res.message || "تم تحديث كلمة المرور وحفظها في فايربيس والسكيما بنجاح!",
-        });
-        setCurrentPasswordForPass("");
-        setNewPassword("");
-        setConfirmPassword("");
-      } else {
-        setMessage({ type: "error", text: res.error || "فشل تحديث كلمة المرور" });
-      }
-    } catch (err: any) {
-      setMessage({ type: "error", text: err?.message || "حدث خطأ أثناء تحديث كلمة المرور" });
-    } finally {
-      setPasswordUpdating(false);
     }
   };
 
@@ -507,19 +412,6 @@ export default function AdminSettingsPage() {
         >
           <Box className="w-4 h-4" />
           <span>إدارة الخامات والمواصفات ({materials.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("account")}
-          className={`flex items-center gap-2 text-xs px-4 py-2.5 rounded-xl font-semibold whitespace-nowrap transition-all cursor-pointer border ${
-            activeTab === "account"
-              ? "bg-[#855224] text-white border-[#855224] shadow-xs"
-              : "text-[#855224] bg-[#855224]/5 border-[#855224]/20 hover:bg-[#855224]/10"
-          }`}
-        >
-          <Lock className="w-4 h-4" />
-          <span>الأمان وحساب المسؤول</span>
         </button>
       </div>
 
@@ -1455,257 +1347,8 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {/* TAB 8: ACCOUNT, SECURITY & SIGN OUT */}
-        {activeTab === "account" && (
-          <div className="space-y-6 animate-fadeIn">
-            {/* 1. Current Session & Sign Out Card */}
-            <div className="bg-white border border-[#e7e5e0] rounded-2xl p-6 sm:p-7 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-[#e7e5e0]">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#855224]/10 border border-[#855224]/20 flex items-center justify-center text-[#855224] shrink-0">
-                    <UserCheck className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-readex">
-                        حساب المسؤول العام (Super Admin)
-                      </h2>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        جلسة نشطة
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#5e6368] mt-1">
-                      البريد الحالي المسجل للنظام:{" "}
-                      <span className="font-mono font-bold text-[#1b1c1a] bg-[#f8f6f2] px-2 py-0.5 rounded border border-[#e7e5e0]">
-                        {user?.email || formData.adminEmail || "admin@shewimy.com"}
-                      </span>
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="inline-flex items-center justify-center gap-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition-all cursor-pointer shadow-2xs hover:shadow-xs disabled:opacity-50"
-                >
-                  {loggingOut ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-rose-600" />
-                  ) : (
-                    <LogOut className="w-4 h-4 text-rose-600" />
-                  )}
-                  <span>تسجيل الخروج من الحساب</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 text-xs">
-                <div className="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e7e5e0]">
-                  <span className="text-[#6e7276] block mb-1">المعرف السحابي (UID):</span>
-                  <span className="font-mono font-bold text-[#1b1c1a] truncate block">
-                    {user?.uid || "admin-master"}
-                  </span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e7e5e0]">
-                  <span className="text-[#6e7276] block mb-1">صلاحية الحساب:</span>
-                  <span className="font-semibold text-emerald-800">
-                    تحكم كامل بكافة المجموعات والكتالوج
-                  </span>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#fbf9f5] border border-[#e7e5e0]">
-                  <span className="text-[#6e7276] block mb-1">مزامنة السكيما:</span>
-                  <span className="font-semibold text-[#855224]">
-                    متطابقة مع فايربيس وملف الإعدادات
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Change Admin Email Card */}
-            <div className="bg-white border border-[#e7e5e0] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
-              <div>
-                <h3 className="text-base font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#855224]" />
-                  <span>تغيير البريد الإلكتروني للمسؤول (Admin Email)</span>
-                </h3>
-                <p className="text-xs text-[#5e6368] mt-1">
-                  تحديث البريد الإلكتروني ينعكس فوراً في سكيما الموقع ومجموعة فايربيس السحابية (admins) وحساب الدخول.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    البريد الإلكتروني الحالي
-                  </label>
-                  <input
-                    type="text"
-                    disabled
-                    value={user?.email || formData.adminEmail || "admin@shewimy.com"}
-                    className="w-full bg-[#f8f6f2] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 text-xs text-[#5e6368] font-mono cursor-not-allowed"
-                    dir="ltr"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    البريد الإلكتروني الجديد *
-                  </label>
-                  <input
-                    type="email"
-                    value={newEmail}
-                    onChange={(e) => setNewEmail(e.target.value)}
-                    placeholder="مثال: ceo@shewimy.com"
-                    className="w-full bg-[#fbf9f5] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 text-xs text-[#1b1c1a] focus:outline-none focus:border-[#855224] focus:ring-1 focus:ring-[#855224] transition-all"
-                    dir="ltr"
-                  />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    كلمة المرور الحالية لتأكيد الهوية *
-                  </label>
-                  <input
-                    type="password"
-                    value={currentPasswordForEmail}
-                    onChange={(e) => setCurrentPasswordForEmail(e.target.value)}
-                    placeholder="أدخل كلمة المرور الحالية لتأكيد التغيير"
-                    className="w-full max-w-md bg-[#fbf9f5] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 text-xs text-[#1b1c1a] focus:outline-none focus:border-[#855224] focus:ring-1 focus:ring-[#855224] transition-all"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleUpdateEmail}
-                  disabled={emailUpdating || !newEmail || !currentPasswordForEmail}
-                  className="inline-flex items-center gap-2 bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-xl shadow-xs hover:shadow transition-all cursor-pointer disabled:opacity-50"
-                >
-                  {emailUpdating ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Save className="w-4 h-4" />
-                  )}
-                  <span>تحديث البريد في السكيما وفايربيس</span>
-                </button>
-              </div>
-            </div>
-
-            {/* 3. Change Admin Password Card */}
-            <div className="bg-white border border-[#e7e5e0] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
-              <div>
-                <h3 className="text-base font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
-                  <KeyRound className="w-4 h-4 text-[#855224]" />
-                  <span>تغيير كلمة المرور (Admin Password)</span>
-                </h3>
-                <p className="text-xs text-[#5e6368] mt-1">
-                  قم بتعيين كلمة مرور قوية لتأمين لوحة التحكم. التغيير يطبق فورياً على جلسات الدخول القادمة.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    كلمة المرور الحالية *
-                  </label>
-                  <input
-                    type="password"
-                    value={currentPasswordForPass}
-                    onChange={(e) => setCurrentPasswordForPass(e.target.value)}
-                    placeholder="كلمة المرور الحالية"
-                    className="w-full bg-[#fbf9f5] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 text-xs text-[#1b1c1a] focus:outline-none focus:border-[#855224] focus:ring-1 focus:ring-[#855224] transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    كلمة المرور الجديدة *
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showNewPassword ? "text" : "password"}
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="6 أحرف أو أرقام على الأقل"
-                      className="w-full bg-[#fbf9f5] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 pl-9 text-xs text-[#1b1c1a] focus:outline-none focus:border-[#855224] focus:ring-1 focus:ring-[#855224] transition-all"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute left-2.5 top-2.5 text-[#5e6368] hover:text-[#1b1c1a]"
-                    >
-                      {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
-                    تأكيد كلمة المرور الجديدة *
-                  </label>
-                  <input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="أعد كتابة كلمة المرور الجديدة"
-                    className="w-full bg-[#fbf9f5] border border-[#d6d3cd] rounded-xl px-3.5 py-2.5 text-xs text-[#1b1c1a] focus:outline-none focus:border-[#855224] focus:ring-1 focus:ring-[#855224] transition-all"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleUpdatePassword}
-                  disabled={passwordUpdating || !currentPasswordForPass || !newPassword || !confirmPassword}
-                  className="inline-flex items-center gap-2 bg-[#855224] hover:bg-[#6e431c] text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-xl shadow-xs hover:shadow transition-all cursor-pointer disabled:opacity-50"
-                >
-                  {passwordUpdating ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Lock className="w-4 h-4" />
-                  )}
-                  <span>تحديث كلمة المرور وتأمين الحساب</span>
-                </button>
-              </div>
-            </div>
-
-            {/* 4. Architecture & Firebase Connectivity Status Card */}
-            <div className="bg-[#f8f6f2] border border-[#e7e5e0] rounded-2xl p-5 sm:p-6 space-y-3">
-              <h4 className="text-xs sm:text-sm font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
-                <Database className="w-4 h-4 text-[#1F5E4B]" />
-                <span>حالة مزامنة السكيما وفايربيس السحابية</span>
-              </h4>
-              <p className="text-[11px] sm:text-xs text-[#5e6368] leading-relaxed">
-                كل تعديل تقوم به على بريد أو كلمة مرور المسؤول ينعكس على ثلاث طبقات أمان موحدة:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
-                <div className="p-3 rounded-xl bg-white border border-[#e7e5e0] space-y-1">
-                  <div className="font-bold text-[#1F5E4B]">1. Firebase Auth</div>
-                  <p className="text-[11px] text-[#5e6368]">
-                    تحديث بيانات الاعتماد الرسمية عبر دوال Firebase Authentication السحابية.
-                  </p>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e5e0] space-y-1">
-                  <div className="font-bold text-[#855224]">2. Firestore Schema</div>
-                  <p className="text-[11px] text-[#5e6368]">
-                    توثيق التعديل في مجموعة <code className="font-mono text-[10px] bg-black/5 px-1 rounded">admins/{`{uid}`}</code> ومجموعة <code className="font-mono text-[10px] bg-black/5 px-1 rounded">site_settings</code>.
-                  </p>
-                </div>
-                <div className="p-3 rounded-xl bg-white border border-[#e7e5e0] space-y-1">
-                  <div className="font-bold text-[#1b1c1a]">3. Local-First Persistence</div>
-                  <p className="text-[11px] text-[#5e6368]">
-                    حفظ نسخة دائمة على القرص تضمن استمرار تسجيل الدخول حتى في حالات انقطاع الشبكة.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Floating Save Button Bar at bottom */}
-        {activeTab !== "account" && activeTab !== "materials" && (
+        {activeTab !== "materials" && (
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-[#e7e5e0]">
             <div>
               {message && (

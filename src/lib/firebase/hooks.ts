@@ -27,11 +27,12 @@ import {
 } from "./firestore";
 import { isFirebaseConfigured } from "./config";
 import {
-  subscribeToAuth,
+  fetchAdminSession,
   signInAdmin,
   signOutAdmin,
   changeAdminEmail,
   changeAdminPassword,
+  type AdminClientUser,
 } from "./auth";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 
@@ -339,64 +340,50 @@ export function useSiteSettings(initialSettings?: SiteSettings) {
 
 /**
  * Hook for Admin Authentication State.
+ *
+ * Source of truth is the server (httpOnly signed cookie, verified by /api/admin/session).
+ * Fails closed: while loading or on any error, the user is NOT authenticated.
+ * Page access itself is enforced server-side (proxy.ts + admin dashboard layout).
  */
 export function useAdminAuth() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<AdminClientUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check local dev admin fallback session
-    if (typeof window !== "undefined") {
-      const localAdmin = localStorage.getItem("shewimy_admin_session");
-      if (localAdmin) {
-        try {
-          setUser(JSON.parse(localAdmin));
-          setLoading(false);
-        } catch {
-          // ignore
-        }
-      }
+    let isMounted = true;
 
-      const handleAdminUpdated = (e: any) => {
-        if (e.detail) {
-          setUser(e.detail);
-        } else {
-          setUser(null);
-        }
-      };
+    // Remove the legacy insecure client-side "session" flag if it still exists.
+    localStorage.removeItem("shewimy_admin_session");
 
-      window.addEventListener("shewimy_admin_updated", handleAdminUpdated);
-      return () => {
-        window.removeEventListener("shewimy_admin_updated", handleAdminUpdated);
-      };
-    }
-  }, []);
-
-  useEffect(() => {
-    const unsub = subscribeToAuth((currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-      }
+    fetchAdminSession().then((sessionUser) => {
+      if (!isMounted) return;
+      setUser(sessionUser);
       setLoading(false);
     });
 
-    return () => unsub();
+    const handleAdminUpdated = (e: Event) => {
+      const detail = (e as CustomEvent<unknown>).detail;
+      if (!detail) {
+        setUser(null);
+        return;
+      }
+      // Re-validate with the server instead of trusting event payloads.
+      fetchAdminSession().then((sessionUser) => {
+        if (isMounted) setUser(sessionUser);
+      });
+    };
+
+    window.addEventListener("shewimy_admin_updated", handleAdminUpdated);
+    return () => {
+      isMounted = false;
+      window.removeEventListener("shewimy_admin_updated", handleAdminUpdated);
+    };
   }, []);
 
   const login = async (email: string, pass: string) => {
     const res = await signInAdmin(email, pass);
     if (res.success && res.user) {
       setUser(res.user);
-      if (typeof window !== "undefined") {
-        localStorage.setItem(
-          "shewimy_admin_session",
-          JSON.stringify({
-            uid: res.user.uid,
-            email: res.user.email,
-            displayName: res.user.displayName || "مدير النظام",
-          })
-        );
-      }
     }
     return res;
   };
@@ -404,17 +391,14 @@ export function useAdminAuth() {
   const logout = async () => {
     await signOutAdmin();
     setUser(null);
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("shewimy_admin_session");
-    }
   };
 
-  const changeEmail = async (newEmail: string, currentPass: string) => {
-    return await changeAdminEmail(newEmail, currentPass);
+  const changeEmail = async (newEmail: string) => {
+    return await changeAdminEmail(newEmail);
   };
 
-  const changePassword = async (currentPass: string, newPass: string) => {
-    return await changeAdminPassword(currentPass, newPass);
+  const changePassword = async (newPass: string) => {
+    return await changeAdminPassword(newPass);
   };
 
   return {

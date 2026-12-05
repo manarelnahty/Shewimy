@@ -225,7 +225,7 @@ export default function AdminBranchesPage() {
                 تعديل بيانات {editingBranch.name} ({editingBranch.id})
               </h2>
               <p className="text-xs text-[#5e6368] mt-0.5">
-                تحديث أرقام التوجيه والعناوين المحفوظة في مجموعة branches بفايربيس
+                تحديث أرقام التواصل والعناوين الخاصة بكل فرع
               </p>
             </div>
             <button

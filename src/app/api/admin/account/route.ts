@@ -1,54 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
-const ACCOUNT_FILE = path.join(process.cwd(), "src", "data", "adminAccount.json");
+import { readAdminAccount, writeAdminAccount } from "@/lib/auth/adminAccountStore";
+import { clearAttempts, getLockoutSeconds, registerFailedAttempt } from "@/lib/auth/loginRateLimit";
+import { hashPassword, verifyPassword } from "@/lib/auth/password";
+import { getAdminSession } from "@/lib/auth/server";
+import {
+  ADMIN_SESSION_COOKIE,
+  createAdminSessionToken,
+  getAdminSessionCookieOptions,
+} from "@/lib/auth/session";
+
 const SETTINGS_FILE = path.join(process.cwd(), "src", "data", "siteSettings.json");
-
-interface StoredAccount {
-  uid: string;
-  email: string;
-  password?: string;
-  displayName: string;
-  role: string;
-  updatedAt: string;
-  passwordUpdatedAt?: string;
-}
-
-function getStoredAccount(): StoredAccount {
-  try {
-    if (fs.existsSync(ACCOUNT_FILE)) {
-      const content = fs.readFileSync(ACCOUNT_FILE, "utf8");
-      return JSON.parse(content);
-    }
-  } catch (err) {
-    console.error("Error reading adminAccount.json:", err);
-  }
-  return {
-    uid: "admin-master",
-    email: "admin@shewimy.com",
-    password: "Shewimy@2026",
-    displayName: "مدير النظام (الشويمي)",
-    role: "super_admin",
-    updatedAt: new Date().toISOString(),
-  };
-}
-
-function saveAccount(acc: StoredAccount): boolean {
-  try {
-    fs.writeFileSync(ACCOUNT_FILE, JSON.stringify(acc, null, 2), "utf8");
-    return true;
-  } catch (err) {
-    console.error("Error writing adminAccount.json:", err);
-    return false;
-  }
-}
+const MINIMUM_PASSWORD_LENGTH = 10;
+const GENERIC_LOGIN_ERROR = "البريد الإلكتروني أو كلمة المرور غير صحيحة";
 
 function updateSiteSettingsEmail(newEmail: string): void {
   try {
     if (fs.existsSync(SETTINGS_FILE)) {
-      const content = fs.readFileSync(SETTINGS_FILE, "utf8");
-      const parsed = JSON.parse(content);
+      const parsed: Record<string, unknown> = JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8"));
       parsed.adminEmail = newEmail;
       fs.writeFileSync(SETTINGS_FILE, JSON.stringify(parsed, null, 2), "utf8");
     }
@@ -57,144 +28,144 @@ function updateSiteSettingsEmail(newEmail: string): void {
   }
 }
 
-export async function POST(req: NextRequest) {
+function readString(body: unknown, key: string): string {
+  if (typeof body !== "object" || body === null) return "";
+  const value = (body as Record<string, unknown>)[key];
+  return typeof value === "string" ? value : "";
+}
+
+function getClientIp(req: NextRequest): string {
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
+
+async function readJsonBody(req: NextRequest): Promise<unknown> {
   try {
-    const body = await req.json();
-    const { email, password } = body;
-    const cleanEmail = (email || "").trim().toLowerCase();
-    const cleanPass = (password || "").trim();
+    return await req.json();
+  } catch {
+    return null;
+  }
+}
 
-    const acc = getStoredAccount();
-    const storedEmail = (acc.email || "admin@shewimy.com").trim().toLowerCase();
-    const storedPass = acc.password || "Shewimy@2026";
+/** Login. */
+export async function POST(req: NextRequest) {
+  const body = await readJsonBody(req);
+  const cleanEmail = readString(body, "email").trim().toLowerCase();
+  const password = readString(body, "password");
 
-    if (cleanEmail === storedEmail) {
-      if (cleanPass === storedPass) {
-        return NextResponse.json({
-          success: true,
-          user: {
-            uid: acc.uid,
-            email: acc.email,
-            displayName: acc.displayName,
-            role: acc.role,
-          },
-        });
-      } else {
-        return NextResponse.json(
-          { success: false, error: "كلمة المرور غير صحيحة" },
-          { status: 401 }
-        );
-      }
+  const rateLimitKey = `${getClientIp(req)}|${cleanEmail}`;
+  const lockoutSeconds = getLockoutSeconds(rateLimitKey);
+  if (lockoutSeconds > 0) {
+    return NextResponse.json(
+      { success: false, error: "محاولات كثيرة خاطئة. يرجى المحاولة لاحقاً." },
+      { status: 429, headers: { "Retry-After": String(lockoutSeconds) } }
+    );
+  }
+
+  const account = readAdminAccount();
+  // Always run a hash verification (even for unknown email) to avoid timing differences.
+  const dummyHash = "scrypt$16384$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+  const passwordMatches = await verifyPassword(password, account?.passwordHash ?? dummyHash);
+  const emailMatches = account !== null && account.email.trim().toLowerCase() === cleanEmail;
+
+  if (!account || !emailMatches || !passwordMatches) {
+    registerFailedAttempt(rateLimitKey);
+    return NextResponse.json({ success: false, error: GENERIC_LOGIN_ERROR }, { status: 401 });
+  }
+
+  clearAttempts(rateLimitKey);
+  const sessionUser = {
+    uid: account.uid,
+    email: account.email,
+    displayName: account.displayName,
+    role: account.role,
+  };
+  const response = NextResponse.json({ success: true, user: sessionUser });
+  response.cookies.set(ADMIN_SESSION_COOKIE, await createAdminSessionToken(sessionUser), getAdminSessionCookieOptions());
+  return response;
+}
+
+/** Safe account info (never includes the hash). Requires a session (enforced in proxy.ts). */
+export async function GET() {
+  const account = readAdminAccount();
+  if (!account) {
+    return NextResponse.json({ success: false, error: "No admin account configured" }, { status: 404 });
+  }
+  return NextResponse.json({
+    success: true,
+    account: {
+      uid: account.uid,
+      email: account.email,
+      displayName: account.displayName,
+      role: account.role,
+      updatedAt: account.updatedAt,
+      passwordUpdatedAt: account.passwordUpdatedAt,
+      hasCustomPassword: true,
+    },
+  });
+}
+
+/** Change email / password. Protected by the verified server session cookie. */
+export async function PUT(req: NextRequest) {
+  const session = await getAdminSession();
+  if (!session) {
+    return NextResponse.json({ success: false, error: "غير مصرح. يرجى تسجيل الدخول كمسؤول." }, { status: 401 });
+  }
+
+  const body = await readJsonBody(req);
+  const action = readString(body, "action");
+  const account = readAdminAccount();
+  const now = new Date().toISOString();
+
+  if (action === "update_email") {
+    const cleanEmail = readString(body, "newEmail").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return NextResponse.json({ success: false, error: "يرجى إدخال بريد إلكتروني صالح" }, { status: 400 });
     }
 
-    return NextResponse.json(
-      { success: false, error: "البريد الإلكتروني غير مسجل بحساب المسؤول", notFound: true },
-      { status: 404 }
+    const updated = { ...account, email: cleanEmail, updatedAt: now };
+    if (!writeAdminAccount(updated)) {
+      return NextResponse.json({ success: false, error: "تعذر حفظ التغيير" }, { status: 500 });
+    }
+    updateSiteSettingsEmail(cleanEmail);
+
+    const response = NextResponse.json({
+      success: true,
+      message: "تم تحديث البريد الإلكتروني بنجاح",
+      email: cleanEmail,
+    });
+    response.cookies.set(
+      ADMIN_SESSION_COOKIE,
+      await createAdminSessionToken({
+        uid: updated.uid,
+        email: updated.email,
+        displayName: updated.displayName,
+        role: updated.role,
+      }),
+      getAdminSessionCookieOptions()
     );
-  } catch (err: any) {
-    return NextResponse.json(
-      { success: false, error: err?.message || "Failed to verify credentials" },
-      { status: 500 }
-    );
+    return response;
   }
-}
 
-export async function GET() {
-  try {
-    const acc = getStoredAccount();
-    // Return safe account info without exposing raw password
-    const safeAccount = {
-      uid: acc.uid,
-      email: acc.email,
-      displayName: acc.displayName,
-      role: acc.role,
-      updatedAt: acc.updatedAt,
-      passwordUpdatedAt: acc.passwordUpdatedAt,
-      hasCustomPassword: Boolean(acc.password && acc.password !== "Shewimy@2026"),
-    };
-    return NextResponse.json({ success: true, account: safeAccount });
-  } catch (err: any) {
-    return NextResponse.json(
-      { success: false, error: err?.message || "Failed to get account info" },
-      { status: 500 }
-    );
-  }
-}
-
-export async function PUT(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { action, currentPassword, newEmail, newPassword } = body;
-
-    const currentAcc = getStoredAccount();
-
-    // 1. Validate current password
-    if (!currentPassword) {
+  if (action === "update_password") {
+    const newPassword = readString(body, "newPassword");
+    if (newPassword.length < MINIMUM_PASSWORD_LENGTH) {
       return NextResponse.json(
-        { success: false, error: "يرجى إدخال كلمة المرور الحالية لتأكيد الهوية" },
+        { success: false, error: `كلمة المرور الجديدة يجب ألا تقل عن ${MINIMUM_PASSWORD_LENGTH} أحرف` },
         { status: 400 }
       );
     }
 
-    const expectedPass = currentAcc.password || "Shewimy@2026";
-    if (currentPassword !== expectedPass) {
-      return NextResponse.json(
-        { success: false, error: "كلمة المرور الحالية غير صحيحة" },
-        { status: 403 }
-      );
+    const updated = {
+      ...account,
+      passwordHash: await hashPassword(newPassword),
+      passwordUpdatedAt: now,
+      updatedAt: now,
+    };
+    if (!writeAdminAccount(updated)) {
+      return NextResponse.json({ success: false, error: "تعذر حفظ التغيير" }, { status: 500 });
     }
-
-    // 2. Action: update_email
-    if (action === "update_email") {
-      const cleanEmail = (newEmail || "").trim().toLowerCase();
-      if (!cleanEmail || !cleanEmail.includes("@") || !cleanEmail.includes(".")) {
-        return NextResponse.json(
-          { success: false, error: "يرجى إدخال بريد إلكتروني صالح" },
-          { status: 400 }
-        );
-      }
-
-      currentAcc.email = cleanEmail;
-      currentAcc.updatedAt = new Date().toISOString();
-      saveAccount(currentAcc);
-      updateSiteSettingsEmail(cleanEmail);
-
-      return NextResponse.json({
-        success: true,
-        message: "تم تحديث البريد الإلكتروني للمسؤول بنجاح وانعكس في السكيما",
-        email: cleanEmail,
-      });
-    }
-
-    // 3. Action: update_password
-    if (action === "update_password") {
-      const cleanPass = (newPassword || "").trim();
-      if (!cleanPass || cleanPass.length < 6) {
-        return NextResponse.json(
-          { success: false, error: "كلمة المرور الجديدة يجب أن لا تقل عن 6 أحرف أو أرقام" },
-          { status: 400 }
-        );
-      }
-
-      currentAcc.password = cleanPass;
-      currentAcc.passwordUpdatedAt = new Date().toISOString();
-      currentAcc.updatedAt = new Date().toISOString();
-      saveAccount(currentAcc);
-
-      return NextResponse.json({
-        success: true,
-        message: "تم تحديث كلمة المرور بنجاح وحفظها بأمان",
-      });
-    }
-
-    return NextResponse.json(
-      { success: false, error: "إجراء غير معروف" },
-      { status: 400 }
-    );
-  } catch (err: any) {
-    return NextResponse.json(
-      { success: false, error: err?.message || "Failed to update account" },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: true, message: "تم تحديث كلمة المرور بنجاح" });
   }
+
+  return NextResponse.json({ success: false, error: "إجراء غير معروف" }, { status: 400 });
 }

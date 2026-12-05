@@ -3,56 +3,32 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Package,
   CalendarCheck,
   Building2,
   Settings,
+  ShieldCheck,
   LogOut,
   ExternalLink,
   Menu,
   X,
-  Shield,
 } from "lucide-react";
 import { useAdminAuth } from "@/lib/firebase/hooks";
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+interface AdminShellProps {
+  readonly children: React.ReactNode;
+  /** Comes from the server-verified session (layout.tsx), never from client storage. */
+  readonly adminEmail: string;
+  readonly adminDisplayName: string;
+}
+
+export default function AdminShell({ children, adminEmail, adminDisplayName }: AdminShellProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, loading, isAuthenticated, logout } = useAdminAuth();
+  const { logout } = useAdminAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // If on login page, render bare layout in light mode
-  if (pathname === "/admin/login") {
-    return <div className="min-h-screen bg-[#fbf9f5] text-[#1b1c1a]">{children}</div>;
-  }
-
-  // Guard: if unauthenticated and finished loading, show prompt or redirect
-  if (!loading && !isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-[#fbf9f5] flex flex-col items-center justify-center p-6 text-center text-[#1b1c1a]">
-        <div className="w-16 h-16 rounded-2xl bg-[#855224]/10 border border-[#855224]/20 flex items-center justify-center text-[#855224] mb-4 shadow-sm">
-          <Shield className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl font-bold font-readex text-[#1b1c1a] mb-2">منطقة الإدارة محمية</h1>
-        <p className="text-[#5e6368] max-w-sm mb-6 text-sm">
-          يرجى تسجيل الدخول بحساب مسؤول لوحة تحكم أثاث ومطابخ الشويمي للمتابعة.
-        </p>
-        <Link
-          href="/admin/login"
-          className="inline-flex items-center justify-center bg-[#1F5E4B] hover:bg-[#164638] text-white font-medium px-6 py-2.5 rounded-xl shadow-md transition-all text-sm cursor-pointer"
-        >
-          الانتقال إلى صفحة تسجيل الدخول
-        </Link>
-      </div>
-    );
-  }
 
   const navLinks = [
     {
@@ -85,11 +61,18 @@ export default function AdminLayout({
       icon: <Settings className="w-5 h-5" />,
       exact: false,
     },
+    {
+      href: "/admin/account",
+      label: "الأمان وحساب المسؤول",
+      icon: <ShieldCheck className="w-5 h-5" />,
+      exact: false,
+    },
   ];
 
   const handleLogout = async () => {
     await logout();
-    window.location.href = "/admin/login";
+    // Full navigation so no cached dashboard state survives the logout.
+    window.location.replace("/admin/login");
   };
 
   return (
@@ -157,7 +140,7 @@ export default function AdminLayout({
         <div className="px-6 py-4 border-b border-[#e7e5e0] bg-[#faf8f5]">
           <p className="text-[11px] text-[#6e7276]">مرحباً بك،</p>
           <p className="text-xs font-semibold text-[#1b1c1a] truncate font-readex">
-            {user?.email || "مدير النظام (الشويمي)"}
+            {adminEmail || adminDisplayName}
           </p>
         </div>
 

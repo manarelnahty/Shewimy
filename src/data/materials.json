@@ -86,5 +86,13 @@
     "description": "مفصلات ومجاري أدراج هيدروليك سوفت كلوز وميكانزمات رفع علوية Aventos أصلية.",
     "isCustom": false,
     "order": 11
+  },
+  {
+    "id": "mat_mxai1jud",
+    "name": "تجربة",
+    "origin": "أوروبي معتمد",
+    "description": "تجارب تجارب",
+    "isCustom": true,
+    "order": 12
   }
 ]

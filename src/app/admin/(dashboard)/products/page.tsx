@@ -383,7 +383,7 @@ export default function AdminProductsPage() {
       } else {
         const res = await createProduct(payload);
         if (res.success) {
-          setMessage({ type: "success", text: "تمت إضافة المنتج بنجاح إلى Firestore!" });
+          setMessage({ type: "success", text: "تمت إضافة المنتج بنجاح!" });
           setModalOpen(false);
           refetch();
         } else {
@@ -521,7 +521,7 @@ export default function AdminProductsPage() {
         {loading ? (
           <div className="py-20 text-center text-[#5e6368] flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-8 h-8 animate-spin text-[#855224]" />
-            <p className="text-xs">جاري تحميل المنتجات من Firestore...</p>
+            <p className="text-xs">جاري تحميل المنتجات...</p>
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-20 text-center text-[#5e6368]">
