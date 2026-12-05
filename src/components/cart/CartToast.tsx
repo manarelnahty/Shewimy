@@ -21,7 +21,7 @@ export function CartToast() {
   return (
     <div
       dir="rtl"
-      className="fixed bottom-6 left-6 z-50 max-w-sm w-full bg-white rounded-2xl shadow-2xl border border-emerald-200 p-3.5 flex items-center gap-3 animate-in slide-in-from-bottom-5 duration-300"
+      className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-6 sm:left-6 z-50 sm:max-w-sm sm:w-full bg-white rounded-2xl shadow-2xl border border-emerald-200 p-3.5 flex items-center gap-3 animate-in slide-in-from-bottom-5 duration-300"
     >
       <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-stone-100 border border-stone-200">
         <Image

@@ -68,7 +68,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-primary pt-24 sm:pt-28 pb-14 lg:pb-20 text-inverse-on-surface">
+    <section className="relative w-full overflow-hidden bg-primary pt-20 sm:pt-28 pb-12 sm:pb-14 lg:pb-20 text-inverse-on-surface">
       {/* Ambient architectural background lighting & customizable decoration texture */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {heroBgImage && (
@@ -85,7 +85,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
         <div className="absolute -top-32 right-1/4 w-96 h-96 bg-secondary/15 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
-      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-4">
+      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Text & CTAs (7 Cols) with Staggered Entrance */}
           <motion.div
@@ -146,22 +146,22 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             {/* 5. Quick Stat Pills with Animated Counters */}
             <motion.div
               variants={itemVariants}
-              className="pt-4 grid grid-cols-3 gap-3 max-w-md"
+              className="pt-4 grid grid-cols-3 gap-2 sm:gap-3 max-w-md"
             >
-              <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-3.5 shadow-sm text-center transition-all duration-300">
-                <p className="text-lg sm:text-xl font-bold text-[#ffdcc3] font-readex">
+              <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center transition-all duration-300">
+                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
                   <AnimatedCounter value={stats.stat1Value || "+3,500"} />
                 </p>
-                <p className="text-[11px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
                   {stats.stat1Label || "مطبخ منفّذ"}
                 </p>
               </div>
 
               <a
                 href="#branches-section"
-                className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-3.5 shadow-sm text-center block transition-all duration-300"
+                className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center block transition-all duration-300"
               >
-                <p className="text-lg sm:text-xl font-bold text-[#ffdcc3] font-readex">
+                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
                   <AnimatedCounter
                     value={
                       branches.length > 0
@@ -170,16 +170,16 @@ export function Hero({ onOpenConsultation }: HeroProps) {
                     }
                   />
                 </p>
-                <p className="text-[11px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
                   {stats.stat2Label || "بمنطقة الدلتا"}
                 </p>
               </a>
 
-              <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-3.5 shadow-sm text-center transition-all duration-300">
-                <p className="text-lg sm:text-xl font-bold text-[#ffdcc3] font-readex">
+              <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center transition-all duration-300">
+                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
                   <AnimatedCounter value={stats.stat3Value || "100%"} />
                 </p>
-                <p className="text-[11px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
                   {stats.stat3Label || "خامات أوروبية"}
                 </p>
               </div>
@@ -208,7 +208,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
               }`}
             >
               {/* Ken Burns Zoom Container */}
-              <div className="relative w-full h-[340px] sm:h-[390px] overflow-hidden transform-gpu">
+              <div className="relative w-full h-[280px] sm:h-[390px] overflow-hidden transform-gpu">
                 <div className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.025] transform-gpu">
                   <div
                     className={`relative w-full h-full ${
