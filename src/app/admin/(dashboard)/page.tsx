@@ -50,14 +50,14 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto font-cairo text-[#1b1c1a]">
+    <div className="space-y-8 max-w-7xl mx-auto font-sans text-[#1b1c1a]">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#e7e5e0]">
         <div>
           <span className="text-xs text-[#855224] font-semibold uppercase tracking-wider block mb-1">
             لوحة الإدارة السحابية
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-readex">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-display">
             متابعة الكتالوج والمعاينات
           </h1>
           <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-readex">
+              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-display">
                 {loadingProducts ? "..." : products.length}
               </span>
               <span className="text-xs text-[#1F5E4B] font-semibold">موديل نشط</span>
@@ -116,7 +116,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-bold text-amber-800 font-readex">
+              <span className="text-2xl sm:text-3xl font-bold text-amber-800 font-display">
                 {loadingRequests ? "..." : newRequests.length}
               </span>
               <span className="text-xs text-amber-700 font-semibold">طلب جديد</span>
@@ -137,7 +137,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-readex">
+              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-display">
                 {loadingRequests ? "..." : scheduledRequests.length}
               </span>
               <span className="text-xs text-[#5e6368]">من أصل {requests.length} طلب</span>
@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-readex">
+              <span className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-display">
                 {branches.length}
               </span>
               <span className="text-xs text-[#1F5E4B] font-semibold">فروع في الدلتا</span>
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
       <div className="bg-white border border-[#e7e5e0] rounded-2xl p-6 shadow-xs">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-readex">
+            <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-display">
               توزيع المنتجات والكتالوج (DRD Taxonomy)
             </h2>
             <p className="text-xs text-[#5e6368]">
@@ -206,7 +206,7 @@ export default function AdminDashboardPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-[#1b1c1a] font-readex">
+                    <span className="text-xs font-bold text-[#1b1c1a] font-display">
                       {cat.labelAr.split(" ")[0]}
                     </span>
                     <span className="text-[10px] bg-[#855224]/10 text-[#855224] font-bold px-2 py-0.5 rounded-full font-mono border border-[#855224]/20">
@@ -218,7 +218,7 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#e7e5e0] flex items-baseline justify-between">
-                  <span className="text-lg font-bold text-[#1b1c1a] font-readex">
+                  <span className="text-lg font-bold text-[#1b1c1a] font-display">
                     {count}
                   </span>
                   <span className="text-[11px] text-[#5e6368]">موديل متوفر</span>
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
       <div className="bg-white border border-[#e7e5e0] rounded-2xl p-6 shadow-xs">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-readex">
+            <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-display">
               أحدث طلبات المعاينة والاستشارات
             </h2>
             <p className="text-xs text-[#5e6368]">
@@ -262,12 +262,12 @@ export default function AdminDashboardPage() {
             <table className="w-full text-right text-xs">
               <thead className="bg-[#f5f3ef] border-b border-[#e7e5e0] text-[#5e6368]">
                 <tr>
-                  <th className="py-3 px-4 font-semibold font-readex">اسم العميل</th>
-                  <th className="py-3 px-4 font-semibold font-readex">رقم الهاتف</th>
-                  <th className="py-3 px-4 font-semibold font-readex">الفرع المفضل</th>
-                  <th className="py-3 px-4 font-semibold font-readex">الخدمة المطلوبة</th>
-                  <th className="py-3 px-4 font-semibold font-readex">حالة الطلب</th>
-                  <th className="py-3 px-4 font-semibold text-center font-readex">الإجراء السريع</th>
+                  <th className="py-3 px-4 font-semibold font-display">اسم العميل</th>
+                  <th className="py-3 px-4 font-semibold font-display">رقم الهاتف</th>
+                  <th className="py-3 px-4 font-semibold font-display">الفرع المفضل</th>
+                  <th className="py-3 px-4 font-semibold font-display">الخدمة المطلوبة</th>
+                  <th className="py-3 px-4 font-semibold font-display">حالة الطلب</th>
+                  <th className="py-3 px-4 font-semibold text-center font-display">الإجراء السريع</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e7e5e0] text-[#1b1c1a]">
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
 
                   return (
                     <tr key={req.id} className="hover:bg-[#fbf9f5] transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-[#1b1c1a] font-readex">
+                      <td className="py-3.5 px-4 font-bold text-[#1b1c1a] font-display">
                         {req.clientName}
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[#44474a]">

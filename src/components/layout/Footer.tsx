@@ -37,7 +37,7 @@ export function Footer() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <span className="text-xl sm:text-2xl text-on-primary font-bold font-readex">
+              <span className="text-xl sm:text-2xl text-on-primary font-bold font-display">
                 مطابخ الشويمي
               </span>
             </div>
@@ -71,7 +71,7 @@ export function Footer() {
 
           {/* Col 2: Collections & Taxonomy (5 Sections DRD) */}
           <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-readex">
+            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-display">
               التشكيلات والتصاميم
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px] text-on-primary-container">
@@ -110,7 +110,7 @@ export function Footer() {
 
           {/* Col 3: Branches Showrooms & Factories (Dynamic from Firestore) */}
           <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-readex">
+            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-display">
               فروع ومصانع الشويمي ({branches.length} فروع)
             </h3>
             <div className="space-y-3 text-xs text-on-primary-container">
@@ -130,7 +130,7 @@ export function Footer() {
 
           {/* Col 4: Private Consultation & WhatsApp Direct Conversion */}
           <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-readex">
+            <h3 className="text-xs sm:text-sm text-on-primary font-bold font-display">
               استشارة معمارية وتصميم 3D
             </h3>
             <p className="text-xs sm:text-[13px] text-on-primary-container leading-relaxed">

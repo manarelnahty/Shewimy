@@ -116,14 +116,14 @@ export default function AdminAccountPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto font-cairo text-[#1b1c1a]">
+    <div className="space-y-6 max-w-4xl mx-auto font-sans text-[#1b1c1a]">
       {/* Page Header */}
       <div className="pb-4 border-b border-[#e7e5e0]">
         <span className="inline-flex items-center gap-1.5 text-xs text-[#855224] font-semibold mb-1">
           <ShieldCheck className="w-4 h-4" />
           <span>حماية لوحة التحكم</span>
         </span>
-        <h1 className="text-2xl font-bold text-[#1b1c1a] font-readex">
+        <h1 className="text-2xl font-bold text-[#1b1c1a] font-display">
           الأمان وحساب المسؤول
         </h1>
         <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
@@ -169,7 +169,7 @@ export default function AdminAccountPage() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-readex">
+                <h2 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-display">
                   حساب المسؤول العام
                 </h2>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -227,7 +227,7 @@ export default function AdminAccountPage() {
         className="bg-white border border-[#e7e5e0] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5"
       >
         <div>
-          <h3 className="text-base font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
+          <h3 className="text-base font-bold text-[#1b1c1a] font-display flex items-center gap-2">
             <Mail className="w-4 h-4 text-[#855224]" />
             <span>تغيير البريد الإلكتروني للمسؤول</span>
           </h3>
@@ -240,7 +240,7 @@ export default function AdminAccountPage() {
           <div>
             <label
               htmlFor="current-admin-email"
-              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex"
+              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display"
             >
               البريد الإلكتروني الحالي
             </label>
@@ -257,7 +257,7 @@ export default function AdminAccountPage() {
           <div>
             <label
               htmlFor="new-admin-email"
-              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex"
+              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display"
             >
               البريد الإلكتروني الجديد *
             </label>
@@ -296,7 +296,7 @@ export default function AdminAccountPage() {
         className="bg-white border border-[#e7e5e0] rounded-2xl p-6 sm:p-7 shadow-xs space-y-5"
       >
         <div>
-          <h3 className="text-base font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
+          <h3 className="text-base font-bold text-[#1b1c1a] font-display flex items-center gap-2">
             <KeyRound className="w-4 h-4 text-[#855224]" />
             <span>تغيير كلمة المرور</span>
           </h3>
@@ -309,7 +309,7 @@ export default function AdminAccountPage() {
           <div>
             <label
               htmlFor="new-admin-password"
-              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex"
+              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display"
             >
               كلمة المرور الجديدة *
             </label>
@@ -337,7 +337,7 @@ export default function AdminAccountPage() {
           <div>
             <label
               htmlFor="confirm-admin-password"
-              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex"
+              className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display"
             >
               تأكيد كلمة المرور الجديدة *
             </label>

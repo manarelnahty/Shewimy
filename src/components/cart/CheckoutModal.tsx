@@ -120,7 +120,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-readex">
+                <h3 className="text-base sm:text-lg font-bold text-[#1b1c1a] font-display">
                   تأكيد حجز المعاينة والتعاقد
                 </h3>
                 <p className="text-[11px] text-[#5e6368]">
@@ -146,7 +146,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
 
           {/* Branch Selection Section */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold text-[#1b1c1a] font-readex">
+            <label className="block text-xs font-bold text-[#1b1c1a] font-display">
               1. اختر الفرع الأقرب إليك لاستلام الطلب والمعاينة:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -189,7 +189,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
 
           {/* Client Info Fields */}
           <div className="space-y-3 pt-1">
-            <label className="block text-xs font-bold text-[#1b1c1a] font-readex">
+            <label className="block text-xs font-bold text-[#1b1c1a] font-display">
               2. بيانات العميل وموقع المعاينة:
             </label>
 
@@ -289,7 +289,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
           <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/90 space-y-2.5">
             <div className="flex items-start gap-2">
               <Banknote className="w-4 h-4 text-emerald-800 mt-0.5 shrink-0" />
-              <p className="text-xs font-bold text-emerald-900 leading-relaxed font-readex">
+              <p className="text-xs font-bold text-emerald-900 leading-relaxed font-display">
                 نظام السداد: الدفع نقداً فقط (Cash Only)
               </p>
             </div>

@@ -67,7 +67,7 @@ export function BranchSelectionModal({
             <div>
               <h3
                 id="branch-modal-title"
-                className="text-lg sm:text-xl font-bold text-charcoal font-readex"
+                className="text-lg sm:text-xl font-bold text-charcoal font-display"
               >
                 اختر الفرع الأقرب لك
               </h3>
@@ -93,11 +93,11 @@ export function BranchSelectionModal({
             <span className="text-[11px] text-charcoal/50 block font-mono">
               كود: {product.code} • القسم: {product.categoryLabel}
             </span>
-            <span className="font-bold text-primary font-readex line-clamp-1">
+            <span className="font-bold text-primary font-display line-clamp-1">
               {product.name}
             </span>
           </div>
-          <span className="px-2.5 py-1 rounded-lg bg-white font-extrabold text-primary shadow-sm border border-charcoal/10 whitespace-nowrap">
+          <span className="px-2.5 py-1 rounded-lg bg-white font-bold text-primary shadow-sm border border-charcoal/10 whitespace-nowrap">
             {product.priceDisplay}
           </span>
         </div>
@@ -114,7 +114,7 @@ export function BranchSelectionModal({
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#1F5E4B]" />
-                  <span className="font-bold text-sm text-charcoal group-hover:text-[#1F5E4B] font-readex transition-colors">
+                  <span className="font-bold text-sm text-charcoal group-hover:text-[#1F5E4B] font-display transition-colors">
                     {branch.name}
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-[#1F5E4B] font-bold">

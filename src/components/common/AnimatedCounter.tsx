@@ -90,7 +90,7 @@ export function AnimatedCounter({
   }, [isInView, value, duration, shouldReduceMotion]);
 
   return (
-    <span ref={ref} className={className} aria-label={String(value)}>
+    <span ref={ref} className={`tabular-nums ${className}`.trim()} aria-label={String(value)}>
       {displayValue}
     </span>
   );

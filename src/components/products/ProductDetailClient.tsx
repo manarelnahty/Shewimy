@@ -249,7 +249,7 @@ export function ProductDetailClient({
                 </span>
               )}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-primary font-readex leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-primary font-display leading-tight">
               {product.name}
             </h1>
             <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed pt-1">
@@ -264,7 +264,7 @@ export function ProductDetailClient({
                 <span className="text-xs text-charcoal/60 block font-medium">
                   السعر الاسترشادي للموديل
                 </span>
-                <span className="text-2xl sm:text-3xl font-extrabold text-[#1F5E4B] font-readex">
+                <span className="text-2xl sm:text-3xl font-bold tabular-nums text-[#1F5E4B] font-display">
                   {product.priceDisplay}
                 </span>
               </div>
@@ -280,7 +280,7 @@ export function ProductDetailClient({
           {/* EXPLICIT DIMENSIONS SECTION (Prominently displayed above the fold) */}
           <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/70 border border-amber-200 shadow-2xs space-y-2.5 text-right">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-primary font-bold text-xs sm:text-sm font-readex">
+              <div className="flex items-center gap-2 text-primary font-bold text-xs sm:text-sm font-display">
                 <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center shrink-0 shadow-2xs border border-amber-200">
                   <Ruler className="w-4 h-4 text-amber-800" />
                 </div>
@@ -291,7 +291,7 @@ export function ProductDetailClient({
               </span>
             </div>
 
-            <p className="text-sm sm:text-[15px] font-extrabold text-[#1b1c1a] leading-relaxed font-readex bg-white/70 p-3 rounded-xl border border-amber-200/60">
+            <p className="text-sm sm:text-[15px] font-bold text-[#1b1c1a] leading-relaxed font-display bg-white/70 p-3 rounded-xl border border-amber-200/60">
               {product.dimensions || "مساحة قياسية تفصل وتعدل بالكامل وفق أبعاد مساحتك بالمليمتر."}
             </p>
 
@@ -427,7 +427,7 @@ export function ProductDetailClient({
           <span className="text-xs text-secondary font-bold uppercase tracking-wider block">
             المواصفات الهندسية الدقيقة
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-primary font-readex mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-primary font-display mt-1">
             تفاصيل الخامات وأنظمة الحركة لموديل [{product.code}]
           </h2>
         </div>
@@ -443,10 +443,10 @@ export function ProductDetailClient({
                 رفع مقاسات ليزر دقيق
               </span>
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               المقاسات والأبعاد الهندسية
             </h3>
-            <p className="text-xs sm:text-sm text-primary font-bold leading-relaxed font-readex">
+            <p className="text-xs sm:text-sm text-primary font-bold leading-relaxed font-display">
               {product.dimensions || "يتم تفصيل وتعديل كافة المقاسات بدقة بالملي لتطابق مساحة مطبخك ومنزلك."}
             </p>
             <p className="text-[11px] text-gray-500 leading-normal">
@@ -459,7 +459,7 @@ export function ProductDetailClient({
             <div className="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
               <Layers className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               الخامة السطحية والتشطيب
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -472,7 +472,7 @@ export function ProductDetailClient({
             <div className="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
               <Wrench className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               المفصلات والإكسسوارات
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -485,7 +485,7 @@ export function ProductDetailClient({
             <div className="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               الشاسيه الداخلي والعزل
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -498,7 +498,7 @@ export function ProductDetailClient({
             <div className="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               مدة التصنيع والتسليم
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -511,7 +511,7 @@ export function ProductDetailClient({
             <div className="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
               <Calendar className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-primary font-readex">
+            <h3 className="text-sm font-bold text-primary font-display">
               الضمان وخدمات ما بعد البيع
             </h3>
             <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -525,7 +525,7 @@ export function ProductDetailClient({
       {relatedProducts.length > 0 && (
         <section className="mt-16 pt-10 border-t border-charcoal/10 space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl sm:text-2xl font-bold text-primary font-readex">
+            <h2 className="text-xl sm:text-2xl font-bold text-primary font-display">
               موديلات وتصاميم مشابهة قد تهمك
             </h2>
             <Link
@@ -564,7 +564,7 @@ export function ProductDetailClient({
                     <span className="text-[11px] text-secondary font-bold block">
                       {rel.subtitle}
                     </span>
-                    <h3 className="text-sm font-bold text-primary group-hover:text-secondary transition-colors font-readex line-clamp-1">
+                    <h3 className="text-sm font-bold text-primary group-hover:text-secondary transition-colors font-display line-clamp-1">
                       {rel.name}
                     </h3>
                     <p className="text-xs text-charcoal/60 line-clamp-1">

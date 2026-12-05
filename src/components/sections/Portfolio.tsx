@@ -63,10 +63,10 @@ export function Portfolio() {
             <span className="text-xs sm:text-sm text-secondary font-semibold uppercase tracking-wider block mb-1.5">
               {badge}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-primary font-readex">
+            <h2 className="text-2xl sm:text-3xl font-bold text-primary leading-[1.35] font-display">
               {headline}
             </h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-1.5 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm font-normal text-on-surface-variant mt-1.5 max-w-xl leading-[1.7]">
               {subheadline}
             </p>
           </div>

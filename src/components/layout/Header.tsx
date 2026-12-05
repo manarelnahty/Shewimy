@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Phone, User, Menu, X, ShoppingBag } from "lucide-react";
 import { ConsultationDrawer } from "@/components/common/ConsultationDrawer";
 import { useCart } from "@/lib/cart";
@@ -17,12 +17,54 @@ export function Header({ onOpenConsultation }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [internalConsultationOpen, setInternalConsultationOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const logoTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastLogoTapRef = useRef<number>(0);
   const { openCart, totalCount } = useCart();
   const { branches } = useBranches();
   const primaryPhone = branches[0]?.phones?.[0] ?? "201005557109";
 
   const isProductsActive = pathname === "/products";
   const isHomeActive = pathname === "/";
+
+  useEffect(() => {
+    return () => {
+      if (logoTapTimerRef.current) {
+        clearTimeout(logoTapTimerRef.current);
+      }
+    };
+  }, []);
+
+  /**
+   * Supports double-click (desktop) and double-tap (iOS/Android) on the logo
+   * to open /admin/login, while keeping single tap navigating to home.
+   */
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const now = Date.now();
+    const DOUBLE_TAP_WINDOW_MS = 320;
+
+    if (now - lastLogoTapRef.current <= DOUBLE_TAP_WINDOW_MS) {
+      if (logoTapTimerRef.current) {
+        clearTimeout(logoTapTimerRef.current);
+        logoTapTimerRef.current = null;
+      }
+      lastLogoTapRef.current = 0;
+      setMobileMenuOpen(false);
+      router.push("/admin/login");
+      return;
+    }
+
+    lastLogoTapRef.current = now;
+    logoTapTimerRef.current = setTimeout(() => {
+      logoTapTimerRef.current = null;
+      if (pathname === "/") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        router.push("/");
+      }
+    }, DOUBLE_TAP_WINDOW_MS);
+  };
 
   const handleOpenConsultation = () => {
     if (onOpenConsultation) {
@@ -49,8 +91,12 @@ export function Header({ onOpenConsultation }: HeaderProps) {
   return (
     <header className="fixed top-0 inset-x-0 w-full z-50 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-16 sm:h-20 max-w-[1380px] mx-auto px-3.5 sm:px-6 lg:px-12 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
-        {/* Brand Logo & Name */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
+        {/* Brand Logo & Name (double-tap / double-click opens /admin/login) */}
+        <Link
+          href="/"
+          onClick={handleLogoClick}
+          className="flex items-center gap-2 sm:gap-3 min-w-0 group touch-manipulation select-none"
+        >
           <div className="relative h-8 sm:h-10 w-auto shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/images/logo.png"
@@ -62,7 +108,7 @@ export function Header({ onOpenConsultation }: HeaderProps) {
               priority
             />
           </div>
-          <span className="text-sm sm:text-lg font-bold text-primary tracking-tight font-readex truncate">
+          <span className="text-sm sm:text-lg font-bold text-primary tracking-tight font-display truncate">
             مطابخ الشويمي
           </span>
         </Link>
@@ -129,7 +175,7 @@ export function Header({ onOpenConsultation }: HeaderProps) {
           >
             <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform group-hover:scale-110" />
             {totalCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 bg-[#855224] text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-in zoom-in font-readex">
+              <span className="absolute -top-1.5 -right-1.5 bg-[#855224] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-in zoom-in font-display">
                 {totalCount > 9 ? "9+" : totalCount}
               </span>
             )}
@@ -150,7 +196,7 @@ export function Header({ onOpenConsultation }: HeaderProps) {
           <button
             type="button"
             onClick={handleOpenConsultation}
-            className="hidden sm:inline-flex items-center gap-2 bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-semibold py-2.5 px-4 lg:px-5 rounded-lg shadow-[0_4px_12px_rgba(31,94,75,0.2)] transition-all cursor-pointer active:translate-y-0.5 whitespace-nowrap animate-glow-emerald hover:-translate-y-0.5"
+            className="hidden sm:inline-flex items-center gap-2 bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-medium py-2.5 px-4 lg:px-5 rounded-lg shadow-[0_4px_12px_rgba(31,94,75,0.2)] transition-all cursor-pointer active:translate-y-0.5 whitespace-nowrap animate-glow-emerald hover:-translate-y-0.5"
           >
             <Phone className="w-4 h-4 shrink-0 animate-pulse-subtle" />
             <span>احجز معاينة</span>

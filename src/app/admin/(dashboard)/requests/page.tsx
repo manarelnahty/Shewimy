@@ -104,14 +104,14 @@ export default function AdminRequestsPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto font-cairo text-[#1b1c1a]">
+    <div className="space-y-6 max-w-7xl mx-auto font-sans text-[#1b1c1a]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#e7e5e0]">
         <div>
           <span className="text-xs text-[#855224] font-semibold uppercase tracking-wider block mb-1">
             إدارة العملاء والمبيعات
           </span>
-          <h1 className="text-2xl font-bold text-[#1b1c1a] font-readex">
+          <h1 className="text-2xl font-bold text-[#1b1c1a] font-display">
             طلبات المعاينة والاستشارات
           </h1>
           <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
@@ -212,7 +212,7 @@ export default function AdminRequestsPage() {
                         <User className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-sm text-[#1b1c1a] font-readex">
+                        <h3 className="font-bold text-sm text-[#1b1c1a] font-display">
                           {req.clientName}
                         </h3>
                         <p className="text-xs font-mono text-[#5e6368] font-medium" dir="ltr">
@@ -248,7 +248,7 @@ export default function AdminRequestsPage() {
 
                     {req.customerNotes && (
                       <div className="bg-[#f8f6f2] p-3 rounded-xl border border-[#e7e5e0] mt-2">
-                        <p className="text-[11px] text-[#855224] mb-0.5 font-bold font-readex">
+                        <p className="text-[11px] text-[#855224] mb-0.5 font-bold font-display">
                           ملاحظات العميل:
                         </p>
                         <p className="text-xs text-[#44474a] leading-relaxed">

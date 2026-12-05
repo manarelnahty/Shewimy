@@ -38,7 +38,7 @@ export function CartToast() {
           <Check className="w-3.5 h-3.5" />
           <span>تمت الإضافة لسلة الطلبات</span>
         </div>
-        <p className="text-xs font-bold text-[#1b1c1a] truncate font-readex">
+        <p className="text-xs font-bold text-[#1b1c1a] truncate font-display">
           {recentlyAddedItem.name}
         </p>
       </div>

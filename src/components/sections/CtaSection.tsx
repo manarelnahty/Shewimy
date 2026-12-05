@@ -38,10 +38,10 @@ export function CtaSection({ onOpenConsultation }: CtaSectionProps) {
               <Headset className="w-4 h-4 text-secondary-fixed shrink-0" />
               <span>{badge}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-on-primary font-readex">
+            <h2 className="text-2xl sm:text-3xl font-bold text-on-primary leading-[1.35] font-display">
               {headline}
             </h2>
-            <p className="text-sm sm:text-base text-on-primary-container leading-relaxed">
+            <p className="text-sm sm:text-base font-normal text-on-primary-container leading-[1.7]">
               {subheadline}
             </p>
           </div>
@@ -50,13 +50,13 @@ export function CtaSection({ onOpenConsultation }: CtaSectionProps) {
             <button
               type="button"
               onClick={onOpenConsultation}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-semibold py-3 px-6 rounded shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer active:translate-y-0 animate-glow-emerald"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-medium py-3 px-6 rounded shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer active:translate-y-0 animate-glow-emerald"
             >
               <Calendar className="w-4 h-4 shrink-0 text-white" />
               <span>{primaryBtn}</span>
             </button>
             <a
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1eb956] text-white text-xs sm:text-sm font-semibold py-3 px-5 rounded transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 animate-glow-pulse group"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1eb956] text-white text-xs sm:text-sm font-medium py-3 px-5 rounded transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 animate-glow-pulse group"
               href={waLink}
               rel="noopener noreferrer"
               target="_blank"

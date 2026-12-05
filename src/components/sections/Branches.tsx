@@ -64,7 +64,7 @@ export function Branches() {
               <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
               <span>شبكة معارض ومصانع الشويمي الثلاثة بالدلتا (محدثة سحابياً)</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary font-readex">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary font-display">
               زوروا فروعنا وتعرفوا على خاماتنا
             </h2>
             <p className="text-xs sm:text-sm text-on-surface-variant mt-2 max-w-2xl leading-relaxed">
@@ -112,7 +112,7 @@ export function Branches() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg sm:text-xl text-primary font-bold font-readex">
+                  <h3 className="text-lg sm:text-xl text-primary font-bold font-display">
                     {branch.name}
                   </h3>
                   <p className="text-xs text-charcoal/60 mt-1 font-medium">

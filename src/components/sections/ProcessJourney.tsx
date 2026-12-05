@@ -52,7 +52,7 @@ export function ProcessJourney() {
           <span className="text-xs sm:text-sm text-secondary font-semibold uppercase tracking-wider">
             {badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-primary font-readex">
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary font-display">
             {headline}
           </h2>
           <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
@@ -94,10 +94,10 @@ export function ProcessJourney() {
                 className="group relative bg-surface-container-lowest p-5 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-outline-variant/10 hover:border-secondary/30 cursor-default"
               >
                 {/* Dark step number badge with subtle golden glow on hover */}
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-primary text-secondary-fixed flex items-center justify-center text-sm sm:text-base font-bold mb-4 shadow-sm font-readex border border-white/5 transition-all duration-300 ease-out group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(255,187,132,0.45)] group-hover:border-secondary-container/60">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-primary text-secondary-fixed flex items-center justify-center text-sm sm:text-base font-bold mb-4 shadow-sm font-display border border-white/5 transition-all duration-300 ease-out group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(255,187,132,0.45)] group-hover:border-secondary-container/60">
                   {item.step}
                 </div>
-                <h3 className="text-base text-primary mb-2 font-bold font-readex transition-colors duration-200 group-hover:text-secondary">
+                <h3 className="text-base text-primary mb-2 font-bold font-display transition-colors duration-200 group-hover:text-secondary">
                   {item.title}
                 </h3>
                 <p className="text-xs sm:text-[13px] text-on-surface-variant leading-relaxed">

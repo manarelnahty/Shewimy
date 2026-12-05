@@ -91,7 +91,7 @@ export function TrustBar() {
                 {iconList[idx % iconList.length]}
               </div>
               <div>
-                <h3 className="text-base sm:text-lg text-primary mb-1.5 font-bold font-readex transition-colors duration-200 group-hover:text-secondary">
+                <h3 className="text-base sm:text-lg text-primary mb-1.5 font-bold font-display transition-colors duration-200 group-hover:text-secondary">
                   {card.title}
                 </h3>
                 <p className="text-xs sm:text-[13px] text-on-surface-variant leading-relaxed">

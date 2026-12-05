@@ -55,7 +55,7 @@ export function CartDrawer() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-[#1b1c1a] font-readex">
+                <h3 className="text-base font-bold text-[#1b1c1a] font-display">
                   سلة الطلبات والموديلات
                 </h3>
                 <span className="text-[11px] font-bold bg-[#1F5E4B]/10 text-[#1F5E4B] px-2 py-0.5 rounded-full">
@@ -85,7 +85,7 @@ export function CartDrawer() {
               <ShoppingBag className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-base font-bold text-[#1b1c1a] font-readex">
+              <h4 className="text-base font-bold text-[#1b1c1a] font-display">
                 سلة الطلبات فارغة حالياً
               </h4>
               <p className="text-xs text-[#5e6368] max-w-xs leading-relaxed">
@@ -137,7 +137,7 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <h4 className="text-xs font-bold text-[#1b1c1a] truncate font-readex">
+                    <h4 className="text-xs font-bold text-[#1b1c1a] truncate font-display">
                       {item.name}
                     </h4>
 
@@ -233,7 +233,7 @@ export function CartDrawer() {
                 </span>
               </div>
               <div className="text-left" dir="ltr">
-                <span className="text-lg sm:text-xl font-extrabold text-[#1b1c1a] font-readex">
+                <span className="text-lg sm:text-xl font-bold tabular-nums text-[#1b1c1a] font-display">
                   {estimatedTotal > 0
                     ? `${estimatedTotal.toLocaleString("ar-EG")} ج.م`
                     : "حسب الرفع الهندسي"}

@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf9f5] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-cairo text-[#1b1c1a]">
+    <div className="min-h-screen bg-[#fbf9f5] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans text-[#1b1c1a]">
       {/* Subtle Ambient Decorative Accents */}
       <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#855224]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[#1F5E4B]/5 rounded-full blur-[100px] pointer-events-none" />
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
               priority
             />
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#1b1c1a] font-readex tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1b1c1a] font-display tracking-tight">
             لوحة الإدارة الذكية
           </h1>
           <p className="text-xs text-[#5e6368] mt-1.5 font-medium">
@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
+            <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display">
               البريد الإلكتروني للمسؤول
             </label>
             <div className="relative">
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-readex">
+            <label className="block text-xs font-semibold text-[#1b1c1a] mb-1.5 font-display">
               كلمة المرور
             </label>
             <div className="relative">

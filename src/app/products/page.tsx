@@ -203,7 +203,7 @@ export default function ProductsPage() {
                 <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
                 <span>شجرة التصنيف الموحدة • ضمان 15 سنة حقيقي</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-on-primary font-readex leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-on-primary font-display leading-tight">
                 أثاث ومطابخ الشويمي
               </h1>
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
@@ -394,7 +394,7 @@ export default function ProductsPage() {
                   <Search className="w-8 h-8" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-primary font-readex">
+                  <h3 className="text-lg font-bold text-primary font-display">
                     لا توجد منتجات تطابق هذه الفلاتر
                   </h3>
                   <p className="text-xs text-charcoal/60 leading-relaxed">
@@ -433,7 +433,7 @@ export default function ProductsPage() {
                 <span className="text-xs text-secondary-fixed font-bold tracking-wider uppercase block">
                   تصميم وتصنيع خاص بالملي
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-on-primary font-readex">
+                <h3 className="text-xl sm:text-2xl font-bold text-on-primary font-display">
                   ملقتش التصميم أو المقاس اللي يناسب بيتك؟
                 </h3>
                 <p className="text-xs sm:text-sm text-on-primary-container max-w-xl">

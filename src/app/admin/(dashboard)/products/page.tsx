@@ -417,14 +417,14 @@ export default function AdminProductsPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto font-cairo text-[#1b1c1a]">
+    <div className="space-y-6 max-w-7xl mx-auto font-sans text-[#1b1c1a]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#e7e5e0]">
         <div>
           <span className="text-xs text-[#855224] font-semibold uppercase tracking-wider block mb-1">
             الكتالوج السحابي وإدارة المعرض
           </span>
-          <h1 className="text-2xl font-bold text-[#1b1c1a] font-readex">
+          <h1 className="text-2xl font-bold text-[#1b1c1a] font-display">
             إدارة الموديلات والمشاريع والأسعار
           </h1>
           <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
@@ -540,13 +540,13 @@ export default function AdminProductsPage() {
             <table className="w-full text-right text-xs">
               <thead className="bg-[#f5f3ef] border-b border-[#e7e5e0] text-[#5e6368]">
                 <tr>
-                  <th className="py-3.5 px-4 font-semibold font-readex">الموديل والرمز</th>
-                  <th className="py-3.5 px-4 font-semibold font-readex">القسم والتصنيف</th>
-                  <th className="py-3.5 px-4 font-semibold font-readex">السعر وطريقة العرض</th>
-                  <th className="py-3.5 px-4 font-semibold font-readex">الصور والمعرض</th>
-                  <th className="py-3.5 px-4 font-semibold font-readex">المميز</th>
-                  <th className="py-3.5 px-4 font-semibold font-readex">الحالة</th>
-                  <th className="py-3.5 px-4 font-semibold text-center font-readex">الإجراءات</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">الموديل والرمز</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">القسم والتصنيف</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">السعر وطريقة العرض</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">الصور والمعرض</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">المميز</th>
+                  <th className="py-3.5 px-4 font-semibold font-display">الحالة</th>
+                  <th className="py-3.5 px-4 font-semibold text-center font-display">الإجراءات</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e7e5e0] text-[#1b1c1a]">
@@ -577,7 +577,7 @@ export default function AdminProductsPage() {
                             )}
                           </div>
                           <div>
-                            <p className="font-bold text-[#1b1c1a] font-readex line-clamp-1">
+                            <p className="font-bold text-[#1b1c1a] font-display line-clamp-1">
                               {p.name}
                             </p>
                             <span className="text-[10px] font-mono text-[#855224] font-semibold">
@@ -699,7 +699,7 @@ export default function AdminProductsPage() {
           <div className="bg-white border border-[#e7e5e0] rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-[#1b1c1a]">
             <div className="flex items-center justify-between border-b border-[#e7e5e0] pb-4 mb-6">
               <div>
-                <h2 className="text-lg font-bold text-[#1b1c1a] font-readex">
+                <h2 className="text-lg font-bold text-[#1b1c1a] font-display">
                   {editingId ? "تعديل الموديل ومعرض الصور" : "إضافة موديل جديد مع معرض صور متحرك"}
                 </h2>
                 <p className="text-xs text-[#5e6368] mt-0.5">
@@ -718,13 +718,13 @@ export default function AdminProductsPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* SECTION 1: Product Basic Data */}
               <div className="space-y-4">
-                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-readex">
+                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-display">
                   1. البيانات الأساسية والتصنيف
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Title */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       اسم الموديل *
                     </label>
                     <input
@@ -739,7 +739,7 @@ export default function AdminProductsPage() {
 
                   {/* Code */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       كود الموديل
                     </label>
                     <input
@@ -753,7 +753,7 @@ export default function AdminProductsPage() {
 
                   {/* Slug */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       الرابط الإنجليزي (Slug) *
                     </label>
                     <input
@@ -770,7 +770,7 @@ export default function AdminProductsPage() {
                   {/* Main Section */}
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-xs font-semibold text-[#1b1c1a] font-readex">
+                      <label className="block text-xs font-semibold text-[#1b1c1a] font-display">
                         القسم الرئيسي *
                       </label>
                       <button
@@ -802,7 +802,7 @@ export default function AdminProductsPage() {
 
                   {/* SubCategory */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       التصنيف الفرعي
                     </label>
                     <input
@@ -816,7 +816,7 @@ export default function AdminProductsPage() {
 
                   {/* Warranty */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       سنوات الضمان
                     </label>
                     <input
@@ -833,12 +833,12 @@ export default function AdminProductsPage() {
 
               {/* SECTION 2: Pricing Control */}
               <div className="space-y-4 pt-4 border-t border-[#e7e5e0]">
-                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-readex">
+                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-display">
                   2. نظام الأسعار وطريقة العرض
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       طريقة التسعير *
                     </label>
                     <select
@@ -858,7 +858,7 @@ export default function AdminProductsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       السعر الرقمي (ج.م)
                     </label>
                     <input
@@ -872,7 +872,7 @@ export default function AdminProductsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       السعر قبل الخصم (اختياري)
                     </label>
                     <input
@@ -890,7 +890,7 @@ export default function AdminProductsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                    <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                       نص عرض السعر في البطاقة
                     </label>
                     <input
@@ -906,7 +906,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     ملاحظة شمول السعر والتركيب
                   </label>
                   <input
@@ -925,7 +925,7 @@ export default function AdminProductsPage() {
               <div className="space-y-4 pt-4 border-t border-[#e7e5e0]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-readex">
+                    <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-display">
                       3. إدارة صور المشروع (صورة الغلاف + صور السلايدر التفاعلي)
                     </h3>
                     <p className="text-[11px] text-[#5e6368] mt-0.5">
@@ -943,7 +943,7 @@ export default function AdminProductsPage() {
                 {/* Primary Cover Image Box */}
                 <div className="bg-[#f8f6f2] border border-[#e7e5e0] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1F5E4B] flex items-center gap-1.5 font-readex">
+                    <span className="text-xs font-bold text-[#1F5E4B] flex items-center gap-1.5 font-display">
                       <CheckCircle2 className="w-4 h-4 text-[#1F5E4B]" />
                       صورة الغلاف الأساسية (Cover Image)
                     </span>
@@ -996,7 +996,7 @@ export default function AdminProductsPage() {
                 {/* Additional Gallery Images */}
                 <div className="bg-[#f8f6f2] border border-[#e7e5e0] rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1b1c1a] flex items-center gap-1.5 font-readex">
+                    <span className="text-xs font-bold text-[#1b1c1a] flex items-center gap-1.5 font-display">
                       <Layers className="w-4 h-4 text-[#855224]" />
                       صور المعرض الإضافية ({formData.galleryImages.length} صور)
                     </span>
@@ -1093,12 +1093,12 @@ export default function AdminProductsPage() {
 
               {/* SECTION 4: Materials & Specs */}
               <div className="space-y-4 pt-4 border-t border-[#e7e5e0]">
-                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-readex">
+                <h3 className="text-xs font-bold text-[#855224] uppercase tracking-wider font-display">
                   4. الخامات والمواصفات الفنية
                 </h3>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     الخامات الأساسية (مفصولة بفواصل)
                   </label>
                   <input
@@ -1111,7 +1111,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     المفصلات والإكسسوارات الميكانيكية
                   </label>
                   <input
@@ -1124,7 +1124,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     الوصف والمواصفات الفنية
                   </label>
                   <textarea
@@ -1200,7 +1200,7 @@ export default function AdminProductsPage() {
           <div className="bg-white border border-[#e7e5e0] rounded-2xl w-full max-w-lg p-6 shadow-2xl relative text-[#1b1c1a]">
             <div className="flex items-center justify-between border-b border-[#e7e5e0] pb-4 mb-5">
               <div>
-                <h2 className="text-base font-bold text-[#1b1c1a] font-readex flex items-center gap-2">
+                <h2 className="text-base font-bold text-[#1b1c1a] font-display flex items-center gap-2">
                   <Tag className="w-4 h-4 text-[#855224]" />
                   {catModalMode === "add" ? "إضافة قسم جديد" : "إدارة الأقسام"}
                 </h2>
@@ -1234,7 +1234,7 @@ export default function AdminProductsPage() {
             <div className="space-y-3 mb-5">
               <div className="flex items-end gap-2">
                 <div className="flex-1">
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     {catEditKey ? "تعديل اسم القسم" : "اسم القسم بالعربية"}
                   </label>
                   <input
@@ -1246,7 +1246,7 @@ export default function AdminProductsPage() {
                   />
                 </div>
                 <div className="w-24">
-                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                  <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                     النسبة %
                   </label>
                   <input

@@ -76,7 +76,7 @@ export default function AdminShell({ children, adminEmail, adminDisplayName }: A
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf9f5] text-[#1b1c1a] flex flex-col lg:flex-row antialiased font-cairo">
+    <div className="min-h-screen bg-[#fbf9f5] text-[#1b1c1a] flex flex-col lg:flex-row antialiased font-sans">
       {/* Mobile Top Header */}
       <header className="lg:hidden flex items-center justify-between px-5 py-4 bg-white text-[#1b1c1a] sticky top-0 z-50 shadow-sm border-b border-[#e7e5e0]">
         <div className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export default function AdminShell({ children, adminEmail, adminDisplayName }: A
             />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#1b1c1a] font-readex">مطابخ الشويمي</h2>
+            <h2 className="text-sm font-bold text-[#1b1c1a] font-display">مطابخ الشويمي</h2>
             <p className="text-[11px] text-[#855224] font-medium">لوحة الإدارة السحابية</p>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function AdminShell({ children, adminEmail, adminDisplayName }: A
               />
             </div>
             <div>
-              <h1 className="text-base font-bold text-[#1b1c1a] font-readex tracking-tight">
+              <h1 className="text-base font-bold text-[#1b1c1a] font-display tracking-tight">
                 مطابخ الشويمي
               </h1>
               <span className="inline-flex items-center gap-1.5 text-[11px] text-[#855224] font-medium">
@@ -139,7 +139,7 @@ export default function AdminShell({ children, adminEmail, adminDisplayName }: A
         {/* User Info Bar */}
         <div className="px-6 py-4 border-b border-[#e7e5e0] bg-[#faf8f5]">
           <p className="text-[11px] text-[#6e7276]">مرحباً بك،</p>
-          <p className="text-xs font-semibold text-[#1b1c1a] truncate font-readex">
+          <p className="text-xs font-semibold text-[#1b1c1a] truncate font-display">
             {adminEmail || adminDisplayName}
           </p>
         </div>

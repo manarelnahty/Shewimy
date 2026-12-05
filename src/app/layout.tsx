@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Readex_Pro } from "next/font/google";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { CartDrawer, CartToast } from "@/components/cart";
 
-const cairo = Cairo({
+const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const readexPro = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  variable: "--font-readex-pro",
+  variable: "--font-ibm-plex-arabic",
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
@@ -69,7 +62,7 @@ export default function RootLayout({
       lang="ar"
       dir="rtl"
       data-scroll-behavior="smooth"
-      className={`${cairo.variable} ${readexPro.variable} scroll-smooth`}
+      className={`${ibmPlexSansArabic.variable} scroll-smooth`}
     >
       <head>
         <link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
@@ -77,7 +70,7 @@ export default function RootLayout({
         <link rel="icon" href="/images/logo.png?v=4" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
       </head>
-      <body className="min-h-screen flex flex-col font-cairo bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+      <body className="min-h-screen flex flex-col font-sans bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
         <CartProvider>
           {children}
           <CartDrawer />

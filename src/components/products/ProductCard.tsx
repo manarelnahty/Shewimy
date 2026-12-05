@@ -193,7 +193,7 @@ export function ProductCard({
 
           {/* Model Name */}
           <Link href={detailUrl} className="block mt-1">
-            <h3 className="text-base sm:text-lg text-[#1b1c1a] font-bold group-hover:text-[#855224] transition-colors font-readex leading-snug line-clamp-1">
+            <h3 className="text-base sm:text-lg text-[#1b1c1a] font-bold group-hover:text-[#855224] transition-colors font-display leading-snug line-clamp-1">
               {product.name}
             </h3>
           </Link>
@@ -226,10 +226,10 @@ export function ProductCard({
               </span>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <div className="flex items-baseline gap-1 text-[#1F5E4B]">
-                  <span className="text-xl sm:text-2xl font-black font-mono tracking-tight">
+                  <span className="text-xl sm:text-2xl font-bold tabular-nums tracking-tight">
                     {product.price ? product.price.toLocaleString() : (product.priceDisplay || "عند الطلب")}
                   </span>
-                  {product.price > 0 && <span className="text-xs font-bold font-readex text-[#1F5E4B]">ج.م</span>}
+                  {product.price > 0 && <span className="text-xs font-bold font-display text-[#1F5E4B]">ج.م</span>}
                 </div>
                 {/* السعر قبل الخصم مشطوباً */}
                 {product.originalPrice && product.originalPrice > product.price && (

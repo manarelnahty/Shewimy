@@ -98,14 +98,14 @@ export default function AdminBranchesPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto font-cairo text-[#1b1c1a]">
+    <div className="space-y-6 max-w-7xl mx-auto font-sans text-[#1b1c1a]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#e7e5e0]">
         <div>
           <span className="text-xs text-[#855224] font-semibold uppercase tracking-wider block mb-1">
             شبكة معارض الدلتا
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-readex">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1b1c1a] font-display">
             إدارة الفروع والمعارض (Showrooms)
           </h1>
           <p className="text-xs sm:text-sm text-[#5e6368] mt-1">
@@ -150,7 +150,7 @@ export default function AdminBranchesPage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-[11px] font-bold text-[#855224] bg-[#855224]/10 px-2.5 py-1 rounded-full font-readex border border-[#855224]/20">
+                  <span className="text-[11px] font-bold text-[#855224] bg-[#855224]/10 px-2.5 py-1 rounded-full font-display border border-[#855224]/20">
                     {b.badge || "معرض رئيسي"}
                   </span>
                   <span className="text-xs font-mono text-[#5e6368] uppercase">
@@ -158,7 +158,7 @@ export default function AdminBranchesPage() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-[#1b1c1a] font-readex mb-2.5">
+                <h3 className="text-lg font-bold text-[#1b1c1a] font-display mb-2.5">
                   {b.name}
                 </h3>
 
@@ -221,7 +221,7 @@ export default function AdminBranchesPage() {
         <div className="bg-white border border-[#855224]/40 rounded-2xl p-6 sm:p-8 shadow-xl">
           <div className="flex items-center justify-between border-b border-[#e7e5e0] pb-4 mb-6">
             <div>
-              <h2 className="text-lg font-bold text-[#1b1c1a] font-readex">
+              <h2 className="text-lg font-bold text-[#1b1c1a] font-display">
                 تعديل بيانات {editingBranch.name} ({editingBranch.id})
               </h2>
               <p className="text-xs text-[#5e6368] mt-0.5">
@@ -240,7 +240,7 @@ export default function AdminBranchesPage() {
           <form onSubmit={handleSave} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   اسم الفرع
                 </label>
                 <input
@@ -253,7 +253,7 @@ export default function AdminBranchesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   رقم واتساب التوجيه (بالصيغة الدولية بدون +)
                 </label>
                 <input
@@ -270,7 +270,7 @@ export default function AdminBranchesPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   العنوان التفصيلي
                 </label>
                 <input
@@ -285,7 +285,7 @@ export default function AdminBranchesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   أرقام الهواتف (مفصولة بفاصلة)
                 </label>
                 <input
@@ -301,7 +301,7 @@ export default function AdminBranchesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   ساعات العمل
                 </label>
                 <input
@@ -316,7 +316,7 @@ export default function AdminBranchesPage() {
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-readex">
+                <label className="block text-xs font-semibold text-[#1b1c1a] mb-1 font-display">
                   رابط موقع المعرض على Google Maps
                 </label>
                 <input

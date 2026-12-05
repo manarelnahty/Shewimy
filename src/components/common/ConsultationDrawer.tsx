@@ -141,7 +141,7 @@ export function ConsultationDrawer({
             <div>
               <h3
                 id="drawer-title"
-                className="text-lg sm:text-xl font-bold text-charcoal font-readex"
+                className="text-lg sm:text-xl font-bold text-charcoal font-display"
               >
                 طلب حجز معاينة وتصميم 3D هندسي
               </h3>
@@ -167,7 +167,7 @@ export function ConsultationDrawer({
               <CheckCircle2 className="w-10 h-10 text-emerald-cta" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-xl font-bold text-charcoal font-readex">
+              <h4 className="text-xl font-bold text-charcoal font-display">
                 تم تسجيل طلب المعاينة بنجاح
               </h4>
               <p className="text-sm text-charcoal/70 max-w-sm">

@@ -108,7 +108,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             {/* 2. Bold Arabic Headline */}
             <motion.h1
               variants={itemVariants}
-              className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-bold tracking-tight text-on-primary leading-[1.3] text-balance font-readex"
+              className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-bold tracking-tight text-on-primary leading-[1.33] text-balance font-display"
             >
               {headline}
             </motion.h1>
@@ -116,7 +116,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
             {/* 3. Editorial Subtitle */}
             <motion.p
               variants={itemVariants}
-              className="text-sm sm:text-base text-gray-300 max-w-xl leading-relaxed"
+              className="text-sm sm:text-base font-normal text-gray-300 max-w-xl leading-[1.7]"
             >
               {subheadline}
             </motion.p>
@@ -129,14 +129,14 @@ export function Hero({ onOpenConsultation }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-semibold py-2.5 sm:py-3 px-6 sm:px-7 rounded shadow-[0_8px_20px_rgba(31,94,75,0.35)] transition-all transform hover:-translate-y-0.5 cursor-pointer active:translate-y-0 animate-glow-emerald"
+                className="inline-flex items-center justify-center bg-[#1F5E4B] hover:bg-[#164638] text-white text-xs sm:text-sm font-medium py-2.5 sm:py-3 px-6 sm:px-7 rounded shadow-[0_8px_20px_rgba(31,94,75,0.35)] transition-all transform hover:-translate-y-0.5 cursor-pointer active:translate-y-0 animate-glow-emerald"
               >
                 <span>{ctaPrimary}</span>
               </button>
 
               <a
                 href="#portfolio-section"
-                className="inline-flex items-center gap-2.5 bg-surface-container-high/10 hover:bg-surface-container-high/20 text-on-primary text-xs sm:text-sm font-semibold py-2.5 sm:py-3 px-5 sm:px-6 rounded shadow-sm transition-all hover:text-secondary-fixed cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2.5 bg-surface-container-high/10 hover:bg-surface-container-high/20 text-on-primary text-xs sm:text-sm font-medium py-2.5 sm:py-3 px-5 sm:px-6 rounded shadow-sm transition-all hover:text-secondary-fixed cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
               >
                 <Eye className="w-4 h-4 shrink-0 text-on-primary" />
                 <span>{ctaSecondary}</span>
@@ -149,10 +149,10 @@ export function Hero({ onOpenConsultation }: HeroProps) {
               className="pt-4 grid grid-cols-3 gap-2 sm:gap-3 max-w-md"
             >
               <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center transition-all duration-300">
-                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
+                <p className="text-base sm:text-xl font-bold tabular-nums text-[#ffdcc3] font-display">
                   <AnimatedCounter value={stats.stat1Value || "+3,500"} />
                 </p>
-                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs font-normal text-gray-300 mt-0.5">
                   {stats.stat1Label || "مطبخ منفّذ"}
                 </p>
               </div>
@@ -161,7 +161,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
                 href="#branches-section"
                 className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center block transition-all duration-300"
               >
-                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
+                <p className="text-base sm:text-xl font-bold tabular-nums text-[#ffdcc3] font-display">
                   <AnimatedCounter
                     value={
                       branches.length > 0
@@ -170,16 +170,16 @@ export function Hero({ onOpenConsultation }: HeroProps) {
                     }
                   />
                 </p>
-                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs font-normal text-gray-300 mt-0.5">
                   {stats.stat2Label || "بمنطقة الدلتا"}
                 </p>
               </a>
 
               <div className="bg-white/5 hover:bg-white/10 hover:-translate-y-0.5 border border-white/10 backdrop-blur-sm rounded-lg p-2.5 sm:p-3.5 shadow-sm text-center transition-all duration-300">
-                <p className="text-base sm:text-xl font-bold text-[#ffdcc3] font-readex">
+                <p className="text-base sm:text-xl font-bold tabular-nums text-[#ffdcc3] font-display">
                   <AnimatedCounter value={stats.stat3Value || "100%"} />
                 </p>
-                <p className="text-[10px] sm:text-xs text-gray-300 mt-0.5">
+                <p className="text-[10px] sm:text-xs font-normal text-gray-300 mt-0.5">
                   {stats.stat3Label || "خامات أوروبية"}
                 </p>
               </div>
@@ -236,7 +236,7 @@ export function Hero({ onOpenConsultation }: HeroProps) {
                     {heroShowcaseTag}
                   </span>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-white font-readex leading-snug">
+                <h3 className="text-base sm:text-lg font-bold text-white font-display leading-snug">
                   {heroShowcaseTitle}
                 </h3>
                 <div className="mt-3 flex items-center justify-between text-xs text-gray-300 border-t border-white/15 pt-3">
